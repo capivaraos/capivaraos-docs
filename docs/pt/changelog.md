@@ -177,6 +177,17 @@ A primeira versão da **Série 2**, sobre o **Fedora 45** com **GNOME 51** em se
 
 ---
 
+## COS Config Center
+
+Atualizações do app que chegam ao Marsh, Pup e Snout já instalados pelas atualizações normais do sistema.
+
+### 0.12.0
+*Novembro de 2026*
+
+- No KDE Plasma (Marsh), o widget fixado na área de trabalho fica na área de trabalho, sem barra de título. No GNOME (Snout) e no Xfce (Pup), ele abre como uma janela flutuante.
+
+---
+
 ## Herd by CapivaraOS
 
 ### 2.0.0
