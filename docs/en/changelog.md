@@ -177,6 +177,17 @@ The first release of **Series 2**, on **Fedora 45** with **GNOME 51** on a Wayla
 
 ---
 
+## COS Config Center
+
+Updates to the app that reach installed Marsh, Pup and Snout systems through the regular system updates.
+
+### 0.12.0
+*November 2026*
+
+- On KDE Plasma (Marsh), the widget pinned to the desktop stays on the desktop, without a title bar. On GNOME (Snout) and Xfce (Pup) it opens as a floating window.
+
+---
+
 ## Herd by CapivaraOS
 
 ### 2.0.0
