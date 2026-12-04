@@ -181,6 +181,11 @@ A primeira versão da **Série 2**, sobre o **Fedora 45** com **GNOME 51** em se
 
 Atualizações do app que chegam ao Marsh, Pup e Snout já instalados pelas atualizações normais do sistema.
 
+### 0.12.1
+*Dezembro de 2026*
+
+- No Marsh, no Pup e no Snout, a página **Codecs e repositórios extras** confere os pacotes do RPM Fusion com as chaves do RPM Fusion antes de ativá-lo. Se alguma verificação falhar, o RPM Fusion não é ativado e os pacotes dele não são instalados.
+
 ### 0.12.0
 *Novembro de 2026*
 

@@ -181,6 +181,11 @@ The first release of **Series 2**, on **Fedora 45** with **GNOME 51** on a Wayla
 
 Updates to the app that reach installed Marsh, Pup and Snout systems through the regular system updates.
 
+### 0.12.1
+*December 2026*
+
+- On Marsh, Pup and Snout, the **Codecs and extra repositories** page checks the RPM Fusion packages against the RPM Fusion keys before it turns on RPM Fusion. If any check fails, RPM Fusion is not turned on and its packages are not installed.
+
 ### 0.12.0
 *November 2026*
 
