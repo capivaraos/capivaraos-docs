@@ -12,14 +12,14 @@ Se quiser ter certeza não só de que o arquivo chegou inteiro, mas de que ele �
 
 ## 3. Grave no pendrive
 
-Você vai precisar de um pendrive com pelo menos 4 GB. Recomendamos o **Fedora Media Writer** ou o **balenaEtcher** — eles gravam a imagem direto no pendrive e funcionam de primeira:
+Você vai precisar de um pendrive com pelo menos 8 GB. Recomendamos o **Fedora Media Writer** ou o **balenaEtcher** — eles gravam a imagem direto no pendrive e funcionam de primeira:
 
 - **Fedora Media Writer** (Windows, macOS, Linux) — ferramenta oficial do Fedora, a mais indicada
 - **balenaEtcher** (Windows, macOS, Linux) — simples, três cliques
 - **dd** (Linux/macOS, via terminal):
 
 ```bash
-sudo dd if=capivaraos-marsh-2.0.0.iso of=/dev/sdX bs=4M status=progress
+sudo dd if=CapivaraOS-Marsh-2.0.1-x86_64.iso of=/dev/sdX bs=4M status=progress
 ```
 
 !!! warning "Cuidado com o dd"

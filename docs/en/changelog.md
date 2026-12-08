@@ -8,6 +8,23 @@ Key milestones in the development of CapivaraOS's distros.
 
 ## CapivaraOS Marsh
 
+### 2.0.1
+*December 2026*
+
+**New**
+
+- CapivaraOS Marsh shows version 2.0.1. After the update, a Marsh 2.0.0 system shows 2.0.1 in `/etc/os-release` and fastfetch.
+- On Marsh, the wallpapers now come in their own package, `capivaraos-wallpapers`. They look the same as before.
+- Marsh 2.0.1 comes with COS Config Center 0.12.1 (see [COS Config Center](#cos-config-center)).
+
+**Fixed**
+
+- On Marsh, the live session no longer locks the screen when idle or after a suspend. The installed system keeps the normal lock.
+- On Marsh, the live session no longer sets Portuguese as the fallback language for apps.
+- On Marsh, the COS Dev Center installation steps are in Portuguese in a Brazilian Portuguese session and in English otherwise.
+- On Marsh, the GPU card in COS Dev Center identifies NVIDIA and AMD graphics cards by their PCI vendor ID, so graphics cards from other makers no longer get the AMD packages (capivara-central 0.3.0-3).
+- On Marsh, the GPU card checks RPM Fusion signatures.
+
 ### 2.0.0
 *November 2026*
 
@@ -68,6 +85,19 @@ The first release of **Series 2**, rebuilt on **Fedora 45** with **KDE Plasma 6.
 
 ## CapivaraOS Pup
 
+### 2.0.1
+*December 2026*
+
+**New**
+
+- CapivaraOS Pup shows version 2.0.1. After the update, a Pup 2.0.0 system shows 2.0.1 in `/etc/os-release`, fastfetch and the boot menu.
+- On Pup, the wallpapers now come in their own package, `capivaraos-wallpapers`. They look the same as before.
+- Pup 2.0.1 comes with COS Config Center 0.12.1 (see [COS Config Center](#cos-config-center)).
+
+**Fixed**
+
+- On Pup, the live session no longer locks the screen when idle.
+
 ### 2.0.0
 *November 2026*
 
@@ -124,6 +154,20 @@ The first release of **Series 2**, on **Fedora 45** with **Xfce 4.20**.
 ---
 
 ## CapivaraOS Snout
+
+### 2.0.1
+*December 2026*
+
+**New**
+
+- CapivaraOS Snout shows version 2.0.1. After the update, a Snout 2.0.0 system shows 2.0.1 in `/etc/os-release`, fastfetch and the boot menu.
+- On Snout, the wallpapers now come in their own package, `capivaraos-wallpapers`. They look the same as before.
+- Snout 2.0.1 comes with COS Config Center 0.12.1 (see [COS Config Center](#cos-config-center)).
+
+**Fixed**
+
+- On Snout, the GPU card in COS Dev Center identifies NVIDIA and AMD graphics cards by their PCI vendor ID, so graphics cards from other makers no longer get the AMD packages (capivara-central 0.2.3-2).
+- On Snout, the GPU card checks RPM Fusion signatures.
 
 ### 2.0.0
 *November 2026*
