@@ -36,6 +36,7 @@ AllowAgentForwarding no
 !!! note "加密套件（加密策略）"
     SSH 和 TLS 的加密套件/MAC/KEX 遵循**系统加密策略**（Fedora 默认已足够强），而非在 Herd 中硬编码的值。
 
+<a id="audit-herd-compliance-scan"></a>
 ## 审计：`herd-compliance-scan`
 
 Herd 内置了 **OpenSCAP** 扫描器以及 Fedora 的 **SCAP 安全指南 (SSG)** 内容。
@@ -81,6 +82,7 @@ sudo herd-compliance-scan ospp
 
     它们会改变非常多的内容（CIS Level 2 会评估 438 条规则，而 `standard` 只有 76 条），并且可能会破坏你依赖的服务。请先运行试运行，阅读将要更改的内容，然后再做决定 —— 这由你决定，而不是版本限制。
 
+<a id="verify-the-software-is-ours"></a>
 ## 验证软件来源
 
 镜像的校验和证明了文件在传输过程中完好无损 —— 参见[下载与验证](download.md)。但它**不能**证明是谁制作了它：任何替换了镜像的人都可以同时发布新的校验和。GPG 签名才是回答这个问题的关键。
@@ -187,6 +189,7 @@ chmod 600 ~/.ssh/authorized_keys
 - 保持系统更新（`dnf upgrade`）—— 获取 Fedora 安全更新。
 - 定期运行 `herd-compliance-scan` 并处理对你的环境有意义的部分。
 
+<a id="encryption-at-rest-and-fips-optional"></a>
 ## 静态数据加密与 FIPS（可选）
 
 有两项**默认关闭**的增强功能（以免对无头服务器和云环境造成阻碍），你可以在策略要求时启用它们。
@@ -249,6 +252,7 @@ update-crypto-policies --show          # FIPS
 !!! warning "依赖前请先测试访问"
     FIPS 模式会**限制算法**：特别是，**将不再接受 ed25519 SSH 密钥**（请使用 **RSA** 或 **ECDSA**），以及允许集合之外的密码套件和证书。**请在重启后立即在第二个会话中确认 SSH 登录成功**，然后再关闭当前的访问会话。
 
+<a id="third-party-credits-and-licenses"></a>
 ## 第三方声明与许可
 
 `herd-compliance-scan` 使用了 **[SCAP 安全指南](https://github.com/ComplianceAsCode/content)**（ComplianceAsCode 项目）。Herd 重新分发了用于 Fedora 的 SSG 数据流 (`ssg-fedora-ds.xml`)，其采用 **BSD-3-Clause** 许可证：

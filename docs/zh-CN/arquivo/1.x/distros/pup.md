@@ -4,7 +4,7 @@ search:
 ---
 
 !!! warning "Series 1 — 生命周期结束 (EOL)"
-    本页面记录的是 CapivaraOS 的 **Series 1** 版本，该版本已达到生命周期终点。当前版本为 **Series 2** —— 请参阅[当前文档](/en/)。
+    本页面记录的是 CapivaraOS 的 **Series 1** 版本，该版本已达到生命周期终点。当前版本为 **Series 2** —— 请参阅[当前文档](/zh-CN/)。
 
 # Pup
 

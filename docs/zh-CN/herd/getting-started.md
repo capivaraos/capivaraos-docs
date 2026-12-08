@@ -31,6 +31,7 @@ sudo systemctl reboot   # 如果安装了新内核
 sudo hostnamectl set-hostname herd-01.example.com
 ```
 
+<a id="network"></a>
 ## 网络
 
 网络通过 **DHCP** 获取。如需设置静态 IP，请使用 NetworkManager (`nmcli`)：

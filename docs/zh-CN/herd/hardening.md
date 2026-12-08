@@ -74,7 +74,6 @@ herd-harden --help      # 简短帮助
 - **应用后进行测试。** 确认 SSH、你的服务和 Cockpit 是否正常。
 - **`herd-harden` 需要 `ansible-core`**（Herd 已内置）。剧本基于内置的数据流生成 —— 支持离线工作。
 - 你不希望被配置文件覆盖的特定设置应写入你自己的 drop-in 文件中（参见[调整](security.md#adjust)）。
-
 ## 第三方声明与许可
 
 与 `herd-compliance-scan` 一样，`herd-harden` 使用 Fedora 的 **[SCAP 安全指南](https://github.com/ComplianceAsCode/content)**（`ssg-fedora-ds.xml`，BSD-3-Clause 许可，© 2012-2017 Red Hat, Inc.）。许可详情请见[安全与合规](security.md#third-party-credits-and-licenses)页面。配置文件名称来自 SSG 本身；“CIS”指的是[互联网安全中心 (Center for Internet Security)](https://www.cisecurity.org/)的基准 —— Herd 仅运行相应的配置文件，未复制基准文本。
