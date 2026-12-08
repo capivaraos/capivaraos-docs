@@ -196,6 +196,7 @@ nav:
       - 安全与合规: zh-CN/herd/security.md
       - 一键加固: zh-CN/herd/hardening.md
       - 保持 Herd 更新: zh-CN/herd/update.md
+      - 从 Herd 1.0.1 升级: zh-CN/herd/upgrade-1x.md
       - 系统管理: zh-CN/herd/administration.md
       - 支持与生命周期: zh-CN/herd/support.md
     - FAQ: zh-CN/faq.md

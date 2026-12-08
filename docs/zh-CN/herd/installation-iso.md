@@ -13,7 +13,7 @@
 
     ```bash
     lsblk   # 找到 USB 设备（例如 /dev/sdX）
-    sudo dd if=CapivaraOS-HERD-1.0.1-x86_64.installer.iso of=/dev/sdX bs=4M status=progress oflag=sync
+    sudo dd if=CapivaraOS-HERD-2.0.0-x86_64.installer.iso of=/dev/sdX bs=4M status=progress oflag=sync
     ```
 
     !!! warning "确认设备"
@@ -64,12 +64,7 @@ Anaconda 将以**文本模式**启动并显示一个带编号的菜单。标记�
 
 ## 5. 首次启动
 
-在 GRUB 菜单中，你将看到 **Herd** 条目。系统以文本模式启动，并在控制台打印出 Cockpit 地址：
-
-```
-Herd by CapivaraOS 1.0.1  ·  headless server (Fedora 44)
-Web console: https://<ip>:9090/
-```
+在 GRUB 菜单中，你将看到 **Herd** 条目。系统以文本模式启动，并在控制台显示登录提示。
 
 ## <a id="remote-access"></a>6. 远程访问 —— 必读
 

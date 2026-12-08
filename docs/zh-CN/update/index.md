@@ -8,9 +8,9 @@
 | **跨代升级** | 升级到系统的下一代（新的 Fedora 基础系统） | `capivaraos-upgrade` |
 
 !!! note "本页面针对的是桌面版"
-    Marsh、Pup 和 Snout 使用 `capivaraos-upgrade`，并且确实会自动创建 Btrfs 快照。**Herd** 使用 `herd-upgrade`，并且在常见的服务器布局（LVM + xfs）下**不会**创建自动快照 —— 参见[保持 Herd 更新](../herd/update.md)。
+    Marsh、Pup 和 Snout 使用 `capivaraos-upgrade`，并且确实会自动创建 Btrfs 快照。**Herd** 有自己的页面，并且在常见的服务器布局（LVM + xfs）下**不会**创建自动快照 —— 参见[保持 Herd 更新](../herd/update.md)。
 
-在这两种更新中，除了 Fedora 的软件包之外，你还会从**已签名的软件仓库**中接收**我们的**软件包（品牌标识、COS Dev Center、主题、修复补丁）。信任不依赖于对服务器的信任：每个软件包**以及**元数据都会使用我们的 GPG 密钥进行验证（`gpgcheck` + `repo_gpgcheck`）。该密钥的私钥部分保存在保险库中，仅在签署版本的那一刻进入机器。这与[验证你的下载](../installation/verify-download.md)使用的是同一把密钥。
+在这两种更新中，除了 Fedora 的软件包之外，你还会从**已签名的软件仓库**中接收**我们的**软件包（品牌标识、COS Dev Center、主题、修复补丁）。信任不依赖于对服务器的信任：每个软件包**以及**元数据都会使用我们的 GPG 密钥进行验证（`gpgcheck` + `repo_gpgcheck`）。这与[验证你的下载](../installation/verify-download.md)使用的是同一把密钥。
 
 ## 日常更新
 
@@ -18,8 +18,8 @@
 
 | 版本 | 位置 |
 |---|---|
-| **Marsh** (KDE) | **Discover** (Discover软件) |
-| **Snout** (GNOME) | **GNOME Software** (GNOME 软件) |
+| **Marsh** (KDE) | **Discover** |
+| **Snout** (GNOME) | **GNOME Software** |
 | **Pup** (Xfce) | 通过终端 —— 参见下方的警告 |
 
 在任何版本上，通过终端执行以下命令始终有效：

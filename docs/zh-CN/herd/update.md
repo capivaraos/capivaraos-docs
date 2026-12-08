@@ -1,51 +1,90 @@
 # 保持 Herd 更新
 
-已安装的 Herd 可以保持更新，**无需重新格式化**，也无需等待新的 ISO，并且使用的是与其他版本相同的已签名软件仓库。更新分为两种类型，使用不同的工具：
+已安装的 Herd 可以保持更新，**无需重新格式化**，也无需等待新的 ISO。更新分为两种类型：
 
 | 类型 | 变更内容 | 工具 |
 |---|---|---|
-| **日常更新** | 同一代系统内的修复和新软件包版本 | `dnf upgrade` |
+| **日常更新** | 同一代系统内的修复和新软件包版本 | 自动安全更新，以及 `dnf upgrade` |
 | **跨代升级** | 升级到系统的下一代（新的 Fedora 基础系统） | `herd-upgrade` |
 
 !!! note "本页面针对的是 Herd"
-    桌面版使用 `capivaraos-upgrade`，并且确实会自动创建 Btrfs 快照。在 Herd 上这两点都不同，这正是本页面要说明的内容。关于桌面版，请参阅[保持系统更新](../update/index.md)。
+    桌面版使用不同的工具进行更新。本页面仅涵盖 Herd。关于桌面版，请参阅[保持系统更新](../update/index.md)。
+
+!!! tip "从 Herd 1.0.1 升级而来？"
+    Herd 1.0.1 没有 Herd 软件仓库，也没有自动更新。要在不重装的情况下迁移到 2.0，请遵循[从 Herd 1.0.1 升级](upgrade-1x.md)。
+
+## 更新来自哪里
+
+- **Fedora 的软件仓库**（`fedora` 和 `updates`），用于基础系统。
+- **Herd 软件仓库**（`capivaraos-herd`），用于 Herd 软件包：品牌标识、加固、更新策略以及本页面中的工具。
+
+dnf 会在安装每个软件包之前根据其签名密钥进行验证。对于 Herd 软件仓库，它还会检查仓库索引的签名，因此被篡改的软件包列表也会被拒绝。如何自行检查这些内容，请参阅[验证软件来源](security.md#verify-the-software)。
+
+<a id="automatic-security-updates"></a>
+## 自动安全更新
+
+Herd 会**自动安装安全更新**，每天一次，并且不会重启服务器。这由 `dnf5-automatic.timer` 完成，它从首次启动起就已启用。策略位于 `/etc/dnf/automatic.conf`：
+
+| 设置 | 值 | 含义 |
+|---|---|---|
+| `upgrade_type` | `security` | 仅更新标记为安全修复的内容 |
+| `apply_updates` | `yes` | 下载并安装它们 |
+| `reboot` | `never` | 服务器保持运行；由你选择何时重启 |
+
+未标记为安全修复的更新会通过 `dnf upgrade` 获取（下一节）。
+
+检查它是否已启用并查看上次运行的情况：
+
+```bash
+systemctl is-active dnf5-automatic.timer
+journalctl -u dnf5-automatic.service -n 30
+```
+
+每次运行的结果也会显示在登录消息中。
+
+该配置文件由你自行编辑。要关闭自动更新：
+
+```bash
+sudo systemctl disable --now dnf5-automatic.timer
+```
+
+!!! note "内核更新后重启"
+    新内核，或正在运行的服务所使用的库的新版本，只有在重启后才会生效。请在维护窗口规划重启：`sudo systemctl reboot`。
+
+!!! warning "Cockpit 中的自动更新卡片"
+    Cockpit 的**软件更新**页面在 Herd 上显示 **Automatic updates: Disabled（自动更新：已禁用）**，即使 `dnf5-automatic.timer` 处于活动状态。该卡片并未显示 Herd 的策略。请不要通过该卡片更改设置；请使用上面的命令。
 
 ## 日常更新
+
+要安装所有可用的更新，而不仅是安全修复：
 
 ```bash
 sudo dnf upgrade --refresh
 ```
 
-除了 Fedora 的软件包之外，你还会从**已签名的软件仓库**中接收**我们的软件包**：每个软件包**以及**元数据都会使用我们的 GPG 密钥进行验证（`gpgcheck` + `repo_gpgcheck`）。如果签名验证不通过，**事务将会中止** —— 绝不存在绕过验证来安装我们软件包的途径。
+这会涵盖 Fedora 和 Herd 的软件仓库。Cockpit 的**软件更新**页面会在浏览器中列出并应用可用的更新。
 
 ## 跨代升级
 
-`herd-upgrade` 通过明确的步骤执行 `dnf5 system-upgrade`：
+`herd-upgrade` 会检查 Herd 是否可以迁移到更新的 Fedora 基础系统。
 
 ```bash
-herd-upgrade                   # 预检：显示将会发生什么；不更改任何内容
-sudo herd-upgrade download     # 下载离线事务（不重启）
-sudo herd-upgrade reboot       # 立即应用，重启进入离线模式
+herd-upgrade                  # 仅检查：不更改任何内容
+sudo herd-upgrade download    # 下载升级；服务器保持运行
 ```
 
-不带参数时，它会运行预检并且**不会更改任何内容**。默认目标是当前代 + 1；若要指定其他目标，请使用 `--to N`。
+默认情况下，当 Herd 软件仓库中没有目标 Fedora 版本的软件包时，`herd-upgrade` 会拒绝下载。Herd 2.0 没有可升级的更新一代。
 
-!!! tip "请先运行预检"
-    预检会针对**你的**机器回答以下问题：目标代是否已发布、根目录位于什么文件系统上，以及是否会创建快照。你无需猜测自己处于哪种情况。
-
-如果尚未发布目标代，预检会**拒绝**执行 —— 机器将迁移到新的 Fedora 基础系统，而把 CapivaraOS 的专属软件包落下。这是正确的设计，而非故障。
-
-如果尚未发布目标代，预检会**拒绝**执行 —— 否则机器将迁移到新的 Fedora 基础系统，而把 CapivaraOS 的专属软件包落下。这是正确的设计，而非故障现象。
-
+<a id="snapshots-and-recovery"></a>
 ## 快照与恢复
 
 这是值得提前规划的部分。
 
-常见的服务器布局是 **LVM + xfs**，在这种配置下**没有自动快照**：Snapper 仅支持 Btrfs，不支持 xfs。Herd 也**不会预装并配置 Snapper**。`herd-upgrade` 会检测具体情况，并在预检中告知你处于哪种情况：
+常见的服务器布局是 **LVM + xfs**，在这种配置下**没有自动快照**：Snapper 仅支持 Btrfs，不支持 xfs。Herd 也**不会预装并配置 Snapper**。具体情况取决于你的安装方式：
 
-- **根目录位于 LVM 上** —— 无自动快照。该工具会打印出需要手动执行的命令（`lvcreate -s …`），该命令依赖于**卷组中的可用空间**。在根分区被扩展至占满磁盘的安装环境中，没有空间可用于创建快照。
-- **根目录位于 Btrfs 上且配置了活跃的 Snapper `root` 配置** —— 自动快照，与桌面版相同。这需要你自己安装并配置 Snapper。
-- **均不属于以上情况** —— 不进行任何快照。
+- **根目录位于 LVM 上** —— 无自动快照。手动快照（`lvcreate -s …`）依赖于**卷组中的可用空间**。在根分区被扩展至占满磁盘的安装环境中，没有空间可用于创建快照。
+- **根目录位于 Btrfs 上** —— 只有你自己安装并配置了 Snapper，才可能使用 Snapper 创建快照。
+- **两者都不是** —— 不进行任何快照。
 
 因此，在服务器上，**恢复途径就是你的备份**。在进行跨代升级前获取经过验证的备份，并将恢复该备份视为退路。
 
@@ -58,6 +97,7 @@ sudo herd-upgrade reboot       # 立即应用，重启进入离线模式
 
 ## 相关链接
 
+- [从 Herd 1.0.1 升级](upgrade-1x.md)
 - [安全与合规](security.md)
 - [系统管理](administration.md)
-- [下载验证](download.md)
+- [Web 控制台 (Cockpit)](cockpit.md)

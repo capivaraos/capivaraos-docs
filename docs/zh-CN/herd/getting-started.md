@@ -18,7 +18,7 @@ sudo dnf upgrade --refresh
 
 ## 更新系统
 
-首要任务 —— 将系统更新到最新状态：
+Herd 每天都会自动安装安全更新（参见[保持 Herd 更新](update.md)）。安装完成后，请立即将所有内容更新到最新：
 
 ```bash
 sudo dnf upgrade --refresh

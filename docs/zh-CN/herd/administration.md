@@ -14,6 +14,8 @@ sudo dnf check-update               # 查看有哪些更新
 
 内核更新后重启：`sudo systemctl reboot`。
 
+安全更新每天也会自动安装；参见[保持 Herd 更新](update.md)。
+
 ## 服务管理 (systemd)
 
 ```bash
@@ -96,7 +98,7 @@ sudo systemctl poweroff
 ## 下一步
 
 - [安全与合规](security.md)
-- [技术支持](support.md)
+- [支持](support.md)
 
 ---
 

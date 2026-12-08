@@ -20,8 +20,8 @@ https://<server-ip>:9090
 - 使用**系统用户**及其**密码**登录（与控制台登录相同）。
 - Cockpit 默认**禁止 root 用户登录** —— 请使用你创建的（属于 `wheel` 组的）管理员用户。
 
-!!! tip "管理员权限"
-    登录后，点击（右上角的）**“开启管理员权限”**并再次输入密码。这将解锁需要特权的操作（安装更新、管理服务、存储等）。
+!!! tip "管理员访问权限"
+    登录后，Cockpit 以**受限访问 (Limited access)** 模式启动。点击**受限访问**（位于角落处）并再次输入你的密码，即可切换到**管理员访问 (Administrative access)** 模式。两种模式下的菜单相同；管理员模式会解锁需要特权的操作（安装更新、管理服务、存储等）。
 
 ## 功能模块
 
@@ -33,8 +33,11 @@ https://<server-ip>:9090
 | **网络 (Networking)** | 网卡接口、IP、防火墙、绑定/网桥/VLAN |
 | **账户 (Accounts)** | 创建/编辑用户、用户组、SSH 密钥、密码过期时间 |
 | **服务 (Services)** | 启用/停止/重启 systemd 单元，查看状态 |
-| **软件更新 (Software updates)** | 应用安全和系统更新 |
+| **软件更新 (Software updates)** | 查看并应用可用的更新（见下方的说明） |
 | **终端 (Terminal)** | 直接在浏览器中操作服务器 Shell |
+
+!!! warning "自动更新卡片"
+    在 Herd 上，**软件更新**页面会显示 **Automatic updates: Disabled（自动更新：已禁用）**，即使 `dnf5-automatic.timer` 处于活动状态。该卡片并未显示 Herd 的策略：Herd 每天都会自动安装安全更新。请不要通过该卡片更改此设置。参见[保持 Herd 更新](update.md#automatic-security-updates)。
 
 ## CapivaraOS 品牌标识
 

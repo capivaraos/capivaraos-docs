@@ -9,13 +9,13 @@ Herd 默认出厂即带有[默认安全加固](security.md)。当你需要**超�
 
 ## 可用的配置档 (Profiles)
 
-| 配置档 | 目标 | 规则数 (约) | 说明 |
+| 配置档 | 目标 | 评估的规则数 | 说明 |
 |---|---|---|---|
-| `standard` | Herd 基线 (默认) | ~76 | 开箱即用（已默认应用） |
-| `ospp` | 通用操作系统保护配置文件<br>(NIAP/通用准则) | ~208 | “官方”（非草案）配置档 |
-| `cis-l1` | CIS Level 1 — Server | ~324 | 针对 Fedora 的 SSG 草案 |
-| `cis-l2` | CIS Level 2 — Server | ~438 | 草案；限制更严格 |
-| `pci` | PCI-DSS v3.2.1 | ~121 | 针对持卡人环境的控制项 |
+| `standard` | Herd 基线（默认） | 75 | 已开箱即用地应用 |
+| `ospp` | 通用操作系统保护配置文件（NIAP/通用准则） | 207 | 通用准则基线 |
+| `cis-l1` | CIS Level 1 — Server | 324 | 参见下方的 CIS 说明 |
+| `cis-l2` | CIS Level 2 — Server | 438 | 438 条规则，而 Level 1 为 324 条；参见下方的 CIS 说明 |
+| `pci` | PCI-DSS v3.2.1 | 120 | 针对持卡人环境的控制项 |
 
 你也可以传入**完整的技术配置文件 ID**（`xccdf_org.ssgproject.content_profile_*`）。使用 `herd-harden --list` 列出所有配置。
 
@@ -74,6 +74,7 @@ herd-harden --help      # 简短帮助
 - **应用后进行测试。** 确认 SSH、你的服务和 Cockpit 是否正常。
 - **`herd-harden` 需要 `ansible-core`**（Herd 已内置）。剧本基于内置的数据流生成 —— 支持离线工作。
 - 你不希望被配置文件覆盖的特定设置应写入你自己的 drop-in 文件中（参见[调整](security.md#adjust)）。
+
 ## 第三方声明与许可
 
 与 `herd-compliance-scan` 一样，`herd-harden` 使用 Fedora 的 **[SCAP 安全指南](https://github.com/ComplianceAsCode/content)**（`ssg-fedora-ds.xml`，BSD-3-Clause 许可，© 2012-2017 Red Hat, Inc.）。许可详情请见[安全与合规](security.md#third-party-credits-and-licenses)页面。配置文件名称来自 SSG 本身；“CIS”指的是[互联网安全中心 (Center for Internet Security)](https://www.cisecurity.org/)的基准 —— Herd 仅运行相应的配置文件，未复制基准文本。

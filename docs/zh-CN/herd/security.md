@@ -11,7 +11,8 @@ Herd **默认已进行安全加固** —— 全新安装的服务器自带合理
 | **SSH** | 仅限密钥；禁止 root 登录；限制登录尝试次数（见下文） |
 | **密码** | 最低质量要求（`pwquality`）和密码老化策略 |
 | **umask** | 登录会话设为 `027`（新文件不可被全局读取） |
-| **软件包** | `gpgcheck=1`（在 dnf 中验证签名） |
+| **软件包** | 已签名的 Herd 软件仓库；dnf 会验证软件包和仓库索引（`gpgcheck`、`repo_gpgcheck`） |
+| **更新** | 每天自动安装安全更新，不会自动重启（参见[保持 Herd 更新](update.md)） |
 
 ### SSH —— 默认策略
 
@@ -80,22 +81,22 @@ sudo herd-compliance-scan ospp
     sudo herd-harden cis-l2 --apply
     ```
 
-    它们会改变非常多的内容（CIS Level 2 会评估 438 条规则，而 `standard` 只有 76 条），并且可能会破坏你依赖的服务。请先运行试运行，阅读将要更改的内容，然后再做决定 —— 这由你决定，而不是版本限制。
+    它们会改变非常多的内容（CIS Level 2 会评估 438 条规则，而 `standard` 只有 75 条），并且可能会破坏你依赖的服务。请先运行试运行，阅读将要更改的内容，然后再做决定 —— 这由你决定，而不是版本限制。
 
-<a id="verify-the-software-is-ours"></a>
+<a id="verify-the-software"></a>
 ## 验证软件来源
 
-镜像的校验和证明了文件在传输过程中完好无损 —— 参见[下载与验证](download.md)。但它**不能**证明是谁制作了它：任何替换了镜像的人都可以同时发布新的校验和。GPG 签名才是回答这个问题的关键。
-
-这一切都不需要你信任我们。以下是你自己可以运行的四个检查。
+镜像的校验和及其签名证明镜像完好无损且由我们发布 —— 参见[下载与验证](download.md)。安装完成后，以下四项检查会显示系统信任正确的密钥并要求其签名。所有这些检查都由你自己运行。
 
 ### 1. 密钥是否已安装？
 
-公钥随系统一起提供，并由软件仓库的 RPM 包导入：
+Herd 的公钥随系统一起提供，位于 `capivaraos-herd-repos` 包中：
 
 ```bash
-rpm -q gpg-pubkey --qf '%{SUMMARY}\n' | grep -i capivaraos
+sudo rpm -q gpg-pubkey --qf '%{VERSION}  %{SUMMARY}\n' | grep -i capivaraos
 ```
+
+它必须恰好列出两把密钥：主密钥和备用密钥。每一行都以步骤 2 中密钥的指纹开头，为小写且不含空格。不得有其他名称为 CapivaraOS 的密钥。如果新服务器上该列表为空，请先执行检查 2，然后运行一次 `sudo systemctl start dnf5-automatic.service`（这也会安装任何待处理的安全更新），再重新检查。
 
 ### 2. 指纹是否匹配？
 
@@ -105,13 +106,25 @@ rpm -q gpg-pubkey --qf '%{SUMMARY}\n' | grep -i capivaraos
 gpg --show-keys --with-fingerprint /etc/pki/rpm-gpg/RPM-GPG-KEY-capivaraos-herd
 ```
 
-指纹**必须完全一致**：
+该文件必须只包含一把密钥，其指纹**必须完全一致**：
 
 ```
 C852 6722 0A81 18C9 864F  0648 BE5B 82AD C8A2 85C0
 ```
 
-!!! danger "如果不匹配"
+系统还附带一把备用密钥，仅在主密钥被替换时（计划轮换或泄露后）用于签名。用同样的方式检查它：
+
+```bash
+gpg --show-keys --with-fingerprint /etc/pki/rpm-gpg/RPM-GPG-KEY-capivaraos-herd-reserve
+```
+
+它也必须只包含一把密钥，其指纹**必须完全一致**：
+
+```
+F4EF 73FA F615 7390 BB65  38FF A765 804F 4ADA 507E
+```
+
+!!! danger "如果其中任何一个不匹配"
     停止操作。不同的密钥意味着系统信任了并非我们的人。不要应用更新，并通过[私密安全渠道](https://www.capivaraos.org/en/trust-center.html)报告此事。
 
 Herd 的密钥与桌面版使用的密钥是**分开的**（`75FA 3340 40FD 0150 4AAD  9337 E07F 78EA 4070 11BD`）。其中一个被攻破不会影响另一个。
@@ -119,15 +132,17 @@ Herd 的密钥与桌面版使用的密钥是**分开的**（`75FA 3340 40FD 0150
 ### 3. 安装的软件包是否已签名？
 
 ```bash
-# 在安装前验证下载的 RPM 的签名
-rpm -K ./some-package.rpm
-# 预期输出：...: digests signatures OK
-
-# 查看已安装软件包的签名者
-rpm -qi capivaraos-herd-hardening | grep -i signature
+rpm -q --qf '%{NAME}: %{RSAHEADER:pgpsig}\n' capivaraos-herd-branding capivaraos-herd-hardening
 ```
 
-未签名的软件包，或由其他密钥签名的软件包，会显示为 `NOT OK`、`MISSING KEYS` 或 `(none)`。
+每一行都必须以 `Key ID be5b82adc8a285c0` 结尾。要在安装前检查软件包文件：
+
+```bash
+LC_ALL=C rpm -K ./some-package.rpm
+# 预期输出：...: digests signatures OK
+```
+
+对于被篡改过的软件包，或由你的系统不信任的密钥签名的软件包，`rpm -K` 会显示 `SIGNATURES NOT OK`。
 
 ### 4. 软件仓库是否强制要求签名？
 
@@ -135,15 +150,16 @@ rpm -qi capivaraos-herd-hardening | grep -i signature
 grep -E 'gpgcheck|repo_gpgcheck' /etc/yum.repos.d/capivaraos-herd.repo
 ```
 
-两者都必须为 `1`。`gpgcheck` 验证每个软件包；`repo_gpgcheck` 还会验证仓库的**元数据** —— 如果没有这一项，控制服务器的人就可以发布不同的软件包列表，即使他们无法对软件包本身进行签名。
+每一行都必须以 `1` 结尾。`gpgcheck` 检查每个软件包；`repo_gpgcheck` 还会检查仓库**索引** —— 如果没有这一项，控制服务器的人就可以发布不同的软件包列表，即使他们无法对软件包本身进行签名。Fedora 的软件仓库同样使用 `gpgcheck=1`。
 
 !!! warning "`makecache` 不是测试标准"
-    在 dnf5 上，当元数据签名不正确时，`dnf makecache` 只会**发出警告**，并且仍然返回 0。**事务**才是拒绝它的地方。要进行真正的测试，请尝试实际的操作（`dnf check-update` 或 `dnf update`）—— 那才是被篡改的仓库被拒绝的地方。
+    在 dnf5 上，当元数据签名不正确时，`dnf makecache` 只会**发出警告**，并且仍然返回 0。**事务**才是拒绝它的地方。要进行真正的测试，请尝试实际的操作（`dnf check-update` 或 `dnf upgrade`）—— 那才是被篡改的仓库被拒绝的地方。
 
 ### 为什么即使服务器沦陷了这也依然成立
 
-**私钥**从未出现在仓库服务器上。它在一个离线仪式中生成并保存在保险库中；它仅在签署版本的那一刻进入机器，随后立即被移除。因此，即使服务器被攻破，它最多也只能提供你的系统会拒绝的文件，因为无法对它们进行签名。这就是为什么信任建立在密钥上，而不是托管服务器的人身上。
+每个软件包和仓库索引都会根据你系统上安装的 Herd 公钥进行检查。在仓库服务器上、或在其前面的 CDN 上被篡改的文件，将不再与其签名匹配，因此你的系统会拒绝它。这就是为什么信任建立在密钥上，而不是托管密钥的人身上。
 
+<a id="adjust"></a>
 ## 调整
 
 所有的配置都来自 `capivaraos-herd-hardening` 包。你可以覆盖它来匹配你的策略。
@@ -186,7 +202,7 @@ chmod 600 ~/.ssh/authorized_keys
 
 - 最小化暴露面：仅在 `firewalld` 中开放必要的端口。
 - 通过 VPN/隧道访问 Cockpit，不要将其直接暴露在互联网上。
-- 保持系统更新（`dnf upgrade`）—— 获取 Fedora 安全更新。
+- 保持自动安全更新开启，定期运行 `dnf upgrade` 并规划重启 —— 参见[保持 Herd 更新](update.md)。
 - 定期运行 `herd-compliance-scan` 并处理对你的环境有意义的部分。
 
 <a id="encryption-at-rest-and-fips-optional"></a>
@@ -196,7 +212,7 @@ chmod 600 ~/.ssh/authorized_keys
 
 ### 磁盘加密 (LUKS)
 
-保护**静态**数据（被盗/丢弃的磁盘不会泄露任何信息）。这是一个**安装时**的决定。由于 Herd 安装程序是**文本模式**的（没有图形版本中的“加密我的数据”复选框），加密是通过 **kickstart** 设置的 —— 自 **1.0.1** 起，`cryptsetup` 包已包含在 ISO 负载中，因此加密安装支持离线工作。使用 [Herd kickstart](installation-iso.md) 模板：
+保护**静态**数据（被盗/丢弃的磁盘不会泄露任何信息）。这是一个**安装时**的决定。由于 Herd 安装程序是**文本模式**的（没有图形版本中的“加密我的数据”复选框），加密是通过 **kickstart** 设置的 —— `cryptsetup` 包已包含在 ISO 负载中，因此加密安装支持离线工作。使用 [Herd kickstart](installation-iso.md) 模板：
 
 ```text
 clearpart --all --initlabel
@@ -222,7 +238,7 @@ FIPS 140 强制仅使用经过验证的加密模块，并限制允许的算法�
 !!! warning "FIPS 模式不等于 FIPS 认证"
     开启 `fips=1` 会使系统进入 **FIPS 模式**：它仅使用基础系统为该模式提供的加密模块，并拒绝允许集合之外的算法。这仅仅是**配置**，而非验证：启用该模式并不能使 Herd 或基础系统获得“FIPS 认证”。CMVP 验证是一个正式流程，由认可的实验室针对特定版本的模块进行。如果你的要求需要**经过 CMVP 验证**的模块，请根据 [NIST 的 CMVP](https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules) 检查你运行的确切版本 —— 开启该模式并不证明已通过验证。另请参阅[一键加固](hardening.md)中的合规注意事项。
 
-!!! note "Fedora 44 不再提供 `fips-mode-setup`"
+!!! note "Fedora 不再提供 `fips-mode-setup`"
     Fedora [移除了 `fips-mode-setup`](https://fedoraproject.org/wiki/Changes/RemoveFipsModeSetup)。现在通过在**内核命令行**上使用 **`fips=1`** 来开启 FIPS —— **最好在安装时进行**（根据 Fedora 的说法，安装后启用“会存在细微的 bug，不再推荐”）。initramfs 已经包含 `fips` 模块，当内核处于 FIPS 模式时，加密策略会自动切换到 FIPS。
 
 **推荐 —— 在安装时：** 在 ISO 启动菜单中，编辑条目（`e`/`Tab`）并在内核行追加 **`fips=1`**。安装后的系统即处于 FIPS 模式。
