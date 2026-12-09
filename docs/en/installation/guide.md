@@ -61,4 +61,4 @@ From then on the system stays up to date without reinstalling. See [Keeping your
 
 ---
 
-Hit a problem? Post on the [forum](https://capivaraos.org) or open an issue on GitHub.
+Hit a problem? Post on [r/capivaraos](https://www.reddit.com/r/capivaraos/) or open an issue on GitHub.
