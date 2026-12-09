@@ -46,7 +46,7 @@ Series 1 是个例外：它没有这条升级路径，需要全新安装 —— 
 
 ## 我在哪里报告问题？
 
-在论坛上，或在 GitHub 上提交 issue。参见[贡献](contribute.md)页面。
+在 [r/capivaraos](https://www.reddit.com/r/capivaraos/) 上，或在 GitHub 上提交 issue。参见[贡献](contribute.md)页面。
 
 ## CapivaraOS 可以在虚拟机中运行吗？
 

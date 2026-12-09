@@ -35,7 +35,7 @@ Caps how much space system logs may use, so they do not grow forever and fill th
 
 A quick health check: disk space, running services, the video driver in use and errors since the machine booted.
 
-At the end it builds a **report to paste on the forum** when you ask for help. The report does **not** include your name, the computer's name or network addresses.
+At the end it builds a **report to paste when you ask for help**, for example on [r/capivaraos](https://www.reddit.com/r/capivaraos/). The report does **not** include your name, the computer's name or network addresses.
 
 ## Keyboard and language
 

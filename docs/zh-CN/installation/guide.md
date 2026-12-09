@@ -61,4 +61,4 @@ CapivaraOS 使用与 Fedora 相同的 Anaconda 安装程序。它将引导你完
 
 ---
 
-遇到问题？请在[论坛](https://capivaraos.org)发帖或在 GitHub 上提交 issue。
+遇到问题？请在 [r/capivaraos](https://www.reddit.com/r/capivaraos/) 发帖或在 GitHub 上提交 issue。

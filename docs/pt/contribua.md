@@ -12,7 +12,7 @@ Esta documentação vive no repositório [capivaraos-docs](https://github.com/ca
 
 ## Testes
 
-Baixe uma ISO, instale em uma máquina real ou virtual e reporte o que encontrar. Problemas podem ser reportados no [fórum](https://capivaraos.org) ou abrindo uma issue no GitHub.
+Baixe uma ISO, instale em uma máquina real ou virtual e reporte o que encontrar. Problemas podem ser reportados no [r/capivaraos](https://www.reddit.com/r/capivaraos/) ou abrindo uma issue no GitHub.
 
 ## Avaliações
 

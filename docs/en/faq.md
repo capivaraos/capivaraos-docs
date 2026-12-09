@@ -46,7 +46,7 @@ No. The models run on your machine, with no cloud and no account. The only thing
 
 ## Where do I report a problem?
 
-On the forum or by opening an issue on GitHub. See the [Contribute](contribute.md) page.
+On [r/capivaraos](https://www.reddit.com/r/capivaraos/) or by opening an issue on GitHub. See the [Contribute](contribute.md) page.
 
 ## Does CapivaraOS work in a virtual machine?
 
