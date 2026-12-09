@@ -8,6 +8,23 @@ Principais marcos do desenvolvimento das distros do CapivaraOS.
 
 ## CapivaraOS Marsh
 
+### 2.0.1
+*Dezembro de 2026*
+
+**Novidades**
+
+- O CapivaraOS Marsh passa a mostrar a versão 2.0.1. Depois da atualização, um Marsh 2.0.0 mostra 2.0.1 no `/etc/os-release` e no fastfetch.
+- No Marsh, os papéis de parede passam a vir num pacote próprio, o `capivaraos-wallpapers`. Visualmente, nada muda.
+- O Marsh 2.0.1 vem com o COS Config Center 0.12.1 (veja [COS Config Center](#cos-config-center)).
+
+**Correções**
+
+- No Marsh, a sessão live deixa de bloquear a tela por inatividade ou depois de uma suspensão. O sistema instalado mantém o bloqueio normal.
+- No Marsh, a sessão live deixa de definir o português como idioma de reserva dos aplicativos.
+- No Marsh, as etapas de instalação do COS Dev Center aparecem em português numa sessão em português do Brasil e em inglês nos demais casos.
+- No Marsh, o card de GPU do COS Dev Center identifica placas de vídeo NVIDIA e AMD pelo ID de fabricante PCI, e placas de outros fabricantes deixam de receber os pacotes da AMD (capivara-central 0.3.0-3).
+- No Marsh, o card de GPU confere as assinaturas do RPM Fusion.
+
 ### 2.0.0
 *Novembro de 2026*
 
@@ -68,6 +85,19 @@ A primeira versão da **Série 2**, reconstruída sobre o **Fedora 45** com **KD
 
 ## CapivaraOS Pup
 
+### 2.0.1
+*Dezembro de 2026*
+
+**Novidades**
+
+- O CapivaraOS Pup passa a mostrar a versão 2.0.1. Depois da atualização, um Pup 2.0.0 mostra 2.0.1 no `/etc/os-release`, no fastfetch e no menu de inicialização.
+- No Pup, os papéis de parede passam a vir num pacote próprio, o `capivaraos-wallpapers`. Visualmente, nada muda.
+- O Pup 2.0.1 vem com o COS Config Center 0.12.1 (veja [COS Config Center](#cos-config-center)).
+
+**Correções**
+
+- No Pup, a sessão live deixa de bloquear a tela por inatividade.
+
 ### 2.0.0
 *Novembro de 2026*
 
@@ -125,6 +155,20 @@ A primeira versão da **Série 2**, sobre o **Fedora 45** com **Xfce 4.20**.
 
 ## CapivaraOS Snout
 
+### 2.0.1
+*Dezembro de 2026*
+
+**Novidades**
+
+- O CapivaraOS Snout passa a mostrar a versão 2.0.1. Depois da atualização, um Snout 2.0.0 mostra 2.0.1 no `/etc/os-release`, no fastfetch e no menu de inicialização.
+- No Snout, os papéis de parede passam a vir num pacote próprio, o `capivaraos-wallpapers`. Visualmente, nada muda.
+- O Snout 2.0.1 vem com o COS Config Center 0.12.1 (veja [COS Config Center](#cos-config-center)).
+
+**Correções**
+
+- No Snout, o card de GPU do COS Dev Center identifica placas de vídeo NVIDIA e AMD pelo ID de fabricante PCI, e placas de outros fabricantes deixam de receber os pacotes da AMD (capivara-central 0.2.3-2).
+- No Snout, o card de GPU confere as assinaturas do RPM Fusion.
+
 ### 2.0.0
 *Novembro de 2026*
 
@@ -180,6 +224,11 @@ A primeira versão da **Série 2**, sobre o **Fedora 45** com **GNOME 51** em se
 ## COS Config Center
 
 Atualizações do app que chegam ao Marsh, Pup e Snout já instalados pelas atualizações normais do sistema.
+
+### 0.12.1
+*Dezembro de 2026*
+
+- No Marsh, no Pup e no Snout, a página **Codecs e repositórios extras** confere os pacotes do RPM Fusion com as chaves do RPM Fusion antes de ativá-lo. Se alguma verificação falhar, o RPM Fusion não é ativado e os pacotes dele não são instalados.
 
 ### 0.12.0
 *Novembro de 2026*

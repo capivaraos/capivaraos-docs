@@ -12,14 +12,14 @@ If you want to be sure not only that the file arrived intact but that it is **ou
 
 ## 3. Flash to a USB drive
 
-You'll need a USB drive with at least 4 GB. We recommend **Fedora Media Writer** or **balenaEtcher** — they write the image straight to the drive and just work:
+You'll need a USB drive with at least 8 GB. We recommend **Fedora Media Writer** or **balenaEtcher** — they write the image straight to the drive and just work:
 
 - **Fedora Media Writer** (Windows, macOS, Linux) — Fedora's official tool, the best choice
 - **balenaEtcher** (Windows, macOS, Linux) — simple, three clicks
 - **dd** (Linux/macOS, via terminal):
 
 ```bash
-sudo dd if=capivaraos-marsh-2.0.0.iso of=/dev/sdX bs=4M status=progress
+sudo dd if=CapivaraOS-Marsh-2.0.1-x86_64.iso of=/dev/sdX bs=4M status=progress
 ```
 
 !!! warning "Be careful with dd"

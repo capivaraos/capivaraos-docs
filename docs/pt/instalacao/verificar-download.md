@@ -18,7 +18,7 @@ lado da ISO:
 
 | Arquivo | Para quê |
 |---|---|
-| `CapivaraOS-<Edição>-2.0.0-x86_64.iso` | a imagem |
+| `CapivaraOS-<Edição>-2.0.1-x86_64.iso` | a imagem |
 | `...iso.sha256` | o checksum publicado |
 | `...iso.sha256.asc` | a assinatura GPG do checksum |
 | `...iso.torrent` | download por BitTorrent (confere sozinho enquanto baixa) |
@@ -35,8 +35,8 @@ Baixe o `.sha256` na **mesma pasta** da ISO e rode:
 === "Linux / macOS"
 
     ```bash
-    sha256sum -c CapivaraOS-Snout-2.0.0-x86_64.iso.sha256
-    # deve responder: CapivaraOS-Snout-2.0.0-x86_64.iso: OK
+    sha256sum -c CapivaraOS-Snout-2.0.1-x86_64.iso.sha256
+    # deve responder: CapivaraOS-Snout-2.0.1-x86_64.iso: OK
     ```
 
     (no macOS use `shasum -a 256 -c` se não tiver o `sha256sum`.)
@@ -44,16 +44,16 @@ Baixe o `.sha256` na **mesma pasta** da ISO e rode:
 === "Windows (PowerShell)"
 
     ```powershell
-    Get-FileHash .\CapivaraOS-Snout-2.0.0-x86_64.iso -Algorithm SHA256
+    Get-FileHash .\CapivaraOS-Snout-2.0.1-x86_64.iso -Algorithm SHA256
     # compare a saída com o valor da sua edição na tabela abaixo
     ```
 
-Os valores publicados da **2.0.0** são:
+Os valores publicados da **2.0.1** são:
 
 ```
-Marsh   79666af3bee34b6ad9477c3e4f49aee5e0d621931b80163bb88e30dc2b03dd22
-Pup     13acef6ce12cb0120f5cdb8890ef2d3a5f7607e324516611afe4cfb4a481209f
-Snout   8e25df502c4a22b6ac898fde9347aa03c47a28220a2bcdd83dc1981e5e212bd1
+Marsh   7412391d778b5991dce8129565669603d89589ef1a433f96b571e748ae1d8a6a
+Pup     30ecdaa7f68d34d5b4773ae9b57a3eebe08a086c292ed315b8d3a62d67671120
+Snout   65d64573fcf9753e523a1a84596211a938c5996be26bd421b8b1674d016ac983
 ```
 
 !!! warning "Se o checksum não bater"
@@ -95,8 +95,8 @@ gpg --show-keys --with-fingerprint RPM-GPG-KEY-capivaraos
 **c) Verifique a assinatura do checksum** (os dois arquivos na mesma pasta):
 
 ```bash
-gpg --verify CapivaraOS-Snout-2.0.0-x86_64.iso.sha256.asc \
-             CapivaraOS-Snout-2.0.0-x86_64.iso.sha256
+gpg --verify CapivaraOS-Snout-2.0.1-x86_64.iso.sha256.asc \
+             CapivaraOS-Snout-2.0.1-x86_64.iso.sha256
 # esperado: Good signature from "CapivaraOS (repo signing key) ..."
 ```
 
