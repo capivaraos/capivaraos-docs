@@ -43,7 +43,7 @@ journalctl --since "hoje"
 ```bash
 lsblk                               # discos e partições
 df -h                               # uso de sistemas de arquivos
-sudo lvs; sudo vgs; sudo pvs        # LVM (a instalação padrão usa LVM)
+sudo lvs; sudo vgs; sudo pvs        # LVM (uma instalação pela ISO com particionamento Automático usa LVM)
 ```
 
 Para adicionar/expandir discos, LVM e montagens, o módulo **Armazenamento** do

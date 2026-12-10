@@ -99,9 +99,11 @@ geração mais nova para onde subir.
 
 Esta é a parte que vale planejar antes.
 
-O layout usual de servidor é **LVM + xfs**, e nesse arranjo **não há snapshot
-automático**: o Snapper cobre Btrfs, não xfs. O Herd também **não vem com o
-Snapper instalado e configurado**. O caso depende da sua instalação:
+O layout do disco depende de como o Herd foi instalado. Uma instalação pela ISO
+com particionamento **Automático** põe a raiz em **LVM + xfs**; a imagem
+**qcow2** tem a raiz em **ext4**, sem LVM. Em nenhum dos dois há **snapshot
+automático**, e o Herd **não vem com o Snapper instalado e configurado**. Veja
+qual é o seu caso:
 
 - **raiz em LVM** — snapshot automático não é feito. Um snapshot manual
   (`lvcreate -s …`) depende de **haver espaço livre no
@@ -117,8 +119,9 @@ volta.
 
 !!! warning "Não conte com reversão por snapshot no Herd"
     A reversão por snapshot — e também o `lvconvert --merge` — só funciona se o
-    snapshot existir. No layout padrão do Herd ele não existe. Planeje com
-    backup.
+    snapshot existir. O Herd não tira snapshot sozinho: na qcow2 não há
+    nenhum, e com raiz em LVM o snapshot só existe se você o criou à mão.
+    Planeje com backup.
 
 ### Kernel que não sobe é outro caso
 
