@@ -1,3 +1,8 @@
+---
+hide:
+  - footer
+---
+
 # Bem-vindo à documentação do CapivaraOS
 
 O CapivaraOS é uma família de distribuições Linux baseadas no Fedora, feita para desenvolvedores: segura por padrão, com IA local e um ambiente de desenvolvimento pronto no primeiro boot.
