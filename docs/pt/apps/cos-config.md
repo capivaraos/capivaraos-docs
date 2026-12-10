@@ -35,7 +35,7 @@ Limita o quanto os logs do sistema podem ocupar, para eles não crescerem sem pa
 
 Uma checagem rápida de saúde: espaço nos discos, serviços rodando, driver de vídeo em uso e erros desde que a máquina ligou.
 
-No fim ele monta um **relatório para colar quando você for pedir ajuda**, por exemplo no [r/capivaraos](https://www.reddit.com/r/capivaraos/). O relatório **não inclui** o seu nome, o nome do computador nem endereços de rede.
+No fim ele monta um **relatório para colar quando você for pedir ajuda**, por exemplo no [fórum](https://capivaraos.discourse.group/). O relatório **não inclui** o seu nome, o nome do computador nem endereços de rede.
 
 ## Teclado e idioma
 

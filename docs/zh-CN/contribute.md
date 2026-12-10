@@ -12,7 +12,7 @@ CapivaraOS 是一个开源项目，欢迎各种形式的帮助。
 
 ## 测试
 
-下载 ISO 镜像，在真实机器或虚拟机上安装，并报告你的发现。你可以在 [r/capivaraos](https://www.reddit.com/r/capivaraos/) 上报告问题，或者在 GitHub 上提交 issue。
+下载 ISO 镜像，在真实机器或虚拟机上安装，并报告你的发现。你可以在 [论坛](https://capivaraos.discourse.group/) 上报告问题，或者在 GitHub 上提交 issue。
 
 ## 评价
 
