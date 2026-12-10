@@ -46,7 +46,7 @@ Não. Os modelos rodam na sua máquina, sem nuvem e sem conta. O que sai da sua 
 
 ## Onde reporto um problema?
 
-No [r/capivaraos](https://www.reddit.com/r/capivaraos/) ou abrindo uma issue no GitHub. Veja a página [Como contribuir](contribua.md).
+No [fórum](https://capivaraos.discourse.group/) ou abrindo uma issue no GitHub. Veja a página [Como contribuir](contribua.md).
 
 ## O CapivaraOS funciona em máquina virtual?
 

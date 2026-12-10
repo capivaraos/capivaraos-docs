@@ -61,4 +61,4 @@ A partir daí o sistema se mantém atualizado sem reinstalar. Veja [Atualizar o 
 
 ---
 
-Encontrou algum problema? Posta no [r/capivaraos](https://www.reddit.com/r/capivaraos/) ou abre uma issue no GitHub.
+Encontrou algum problema? Posta no [fórum](https://capivaraos.discourse.group/) ou abre uma issue no GitHub.
