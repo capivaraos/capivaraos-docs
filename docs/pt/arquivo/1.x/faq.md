@@ -1,6 +1,8 @@
 ---
 search:
   exclude: true
+hide:
+  - footer
 ---
 
 !!! warning "Série 1 — fim de vida"

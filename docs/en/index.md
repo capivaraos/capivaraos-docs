@@ -1,3 +1,8 @@
+---
+hide:
+  - footer
+---
+
 # Welcome to CapivaraOS Docs
 
 CapivaraOS is a family of Fedora-based Linux distributions built for developers: secure by default, with local AI and a full development environment ready at first boot.

@@ -1,6 +1,8 @@
 ---
 search:
   exclude: true
+hide:
+  - footer
 ---
 
 !!! warning "Series 1 — end of life"

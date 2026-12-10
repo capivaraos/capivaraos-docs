@@ -1,3 +1,8 @@
+---
+hide:
+  - footer
+---
+
 # 欢迎使用 CapivaraOS 文档
 
 CapivaraOS 是一个基于 Fedora 的 Linux 发行版系列，专为开发者打造：默认安全，内置本地 AI，并且首次启动时即具备完整的开发环境。
