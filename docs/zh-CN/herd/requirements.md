@@ -18,7 +18,7 @@ Herd Community 2.0.0 面向 **x86_64**（64 位）架构发布。
 
 ## 固件与启动
 
-- 安装版 ISO 同时支持 **UEFI** 和**Legacy BIOS**。
+- 安装版 ISO 同时支持 **UEFI** 和**Legacy BIOS**。在 UEFI 上，Herd 2.0.0 安装程序会提出一个需要回答 `yes` 的问题：见[通过 ISO 安装](installation-iso.md#uefi-grubby)。
 - 不支持 **32 位 UEFI** 固件；Herd 需要 64 位 UEFI 或 Legacy BIOS。
 - 在启用了 **Secure Boot（安全启动）**的 UEFI 系统上，Herd 使用 Fedora 签名的 `shim` —— 在大多数硬件上无需禁用 Secure Boot 即可启动。
 

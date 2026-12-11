@@ -79,6 +79,24 @@ Este passo é importante — é a conta que você vai usar no dia a dia e no
 De volta ao menu principal, com todos os itens em `[x]`, digite `b` (_begin_)
 para instalar. Ao terminar, **remova a mídia** e reinicie.
 
+<a id="uefi-grubby"></a>
+
+!!! warning "Herd 2.0.0 em UEFI: responda `yes` à pergunta sobre o `grubby`"
+    Num computador que dá boot por **UEFI**, o instalador do Herd 2.0.0 para
+    durante a instalação dos programas e pergunta (o texto pode aparecer em
+    inglês):
+
+    ```text
+    The following error occurred during the installation:
+    No match for argument: grubby
+    Would you like to ignore this and continue with installation?
+    Please respond 'yes' or 'no':
+    ```
+
+    Digite `yes` e tecle Enter. A instalação então termina; o sistema instalado
+    dá boot, também com o Secure Boot ligado, e recebe atualizações do kernel.
+    Instalações em BIOS legado não fazem essa pergunta.
+
 ## 5. Primeiro boot
 
 No menu do GRUB você verá a entrada **Herd**. O sistema sobe em modo

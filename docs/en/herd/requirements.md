@@ -20,7 +20,9 @@ Herd Community 2.0.0 ships for **x86_64** (64-bit).
 
 ## Firmware and boot
 
-- The installer ISO works on both **UEFI** and **legacy BIOS**.
+- The installer ISO works on both **UEFI** and **legacy BIOS**. On UEFI, the
+  Herd 2.0.0 installer asks one question that must be answered `yes`: see
+  [Install via ISO](installation-iso.md#uefi-grubby).
 - **32-bit UEFI** firmware is not supported; Herd needs 64-bit UEFI or legacy
   BIOS.
 - On UEFI with **Secure Boot**, Herd uses Fedora's signed `shim` — boot works

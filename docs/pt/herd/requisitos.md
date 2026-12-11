@@ -20,7 +20,9 @@ O Herd Community 2.0.0 é distribuído para **x86_64** (64 bits).
 
 ## Firmware e boot
 
-- A ISO instaladora funciona tanto em **UEFI** quanto em **BIOS legado**.
+- A ISO instaladora funciona tanto em **UEFI** quanto em **BIOS legado**. Em
+  UEFI, o instalador do Herd 2.0.0 faz uma pergunta que deve ser respondida com
+  `yes`: veja [Instalação via ISO](instalacao-iso.md#uefi-grubby).
 - Firmware **UEFI de 32 bits** não é suportado; o Herd precisa de UEFI de 64
   bits ou BIOS legado.
 - Em UEFI com **Secure Boot**, o Herd usa o `shim` assinado do Fedora — o boot
