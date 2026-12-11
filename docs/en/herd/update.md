@@ -98,9 +98,11 @@ upgrade to.
 
 This is the part worth planning for.
 
-The usual server layout is **LVM + xfs**, and in that arrangement there is **no
-automatic snapshot**: Snapper covers Btrfs, not xfs. Herd also **does not ship
-Snapper installed and configured**. Which case applies depends on your install:
+The disk layout depends on how Herd was installed. An install from the ISO
+with **Automatic** partitioning puts the root on **LVM + xfs**; the **qcow2**
+image has its root on **ext4**, without LVM. Neither gets an **automatic
+snapshot**, and Herd **does not ship Snapper installed and configured**. Check
+which case is yours:
 
 - **root on LVM** — no automatic snapshot. A manual snapshot
   (`lvcreate -s …`) depends on **free space in the volume group**. On an
@@ -115,7 +117,9 @@ before a generation upgrade and treat restoring it as the way back.
 
 !!! warning "Do not count on snapshot rollback on Herd"
     Snapshot rollback — and `lvconvert --merge` with it — only works if the
-    snapshot exists. On Herd's default layout it does not. Plan with backups.
+    snapshot exists. Herd takes no snapshot on its own: on the qcow2 there is
+    none, and on an LVM root a snapshot exists only if you created it by hand.
+    Plan with backups.
 
 ### A kernel that won't boot is a separate case
 

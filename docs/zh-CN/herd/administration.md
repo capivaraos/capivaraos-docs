@@ -41,7 +41,7 @@ journalctl --since "today"          # 查看今天的日志
 ```bash
 lsblk                               # 查看磁盘和分区
 df -h                               # 查看文件系统使用情况
-sudo lvs; sudo vgs; sudo pvs        # LVM（默认安装使用 LVM）
+sudo lvs; sudo vgs; sudo pvs        # LVM（从 ISO 安装并选择自动分区时使用 LVM）
 ```
 
 要添加/扩展磁盘、LVM 和挂载点，使用 [Cockpit](cockpit.md) 中的**存储**模块是最简单的方法。

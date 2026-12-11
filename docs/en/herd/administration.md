@@ -43,7 +43,7 @@ journalctl --since "today"
 ```bash
 lsblk                               # disks and partitions
 df -h                               # filesystem usage
-sudo lvs; sudo vgs; sudo pvs        # LVM (the default install uses LVM)
+sudo lvs; sudo vgs; sudo pvs        # LVM (an ISO install with Automatic partitioning uses LVM)
 ```
 
 To add/expand disks, LVM and mounts, the **Storage** module in
