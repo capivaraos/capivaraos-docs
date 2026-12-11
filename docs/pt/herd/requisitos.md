@@ -11,7 +11,7 @@ O Herd Community 2.0.0 é distribuído para **x86_64** (64 bits).
 | **RAM** | 1 GB | 2 GB ou mais |
 | **Disco** | 10 GB | 20 GB ou mais |
 | **Rede** | 1 interface Ethernet | — |
-| **Firmware** | BIOS legado **ou** UEFI | UEFI |
+| **Firmware** | BIOS legado **ou** UEFI de 64 bits | UEFI |
 
 !!! note "Servidor real x teste"
     Os mínimos acima bastam para subir e administrar o sistema. Para cargas de
@@ -21,6 +21,8 @@ O Herd Community 2.0.0 é distribuído para **x86_64** (64 bits).
 ## Firmware e boot
 
 - A ISO instaladora funciona tanto em **UEFI** quanto em **BIOS legado**.
+- Firmware **UEFI de 32 bits** não é suportado; o Herd precisa de UEFI de 64
+  bits ou BIOS legado.
 - Em UEFI com **Secure Boot**, o Herd usa o `shim` assinado do Fedora — o boot
   funciona sem desativar o Secure Boot na maioria dos equipamentos.
 
