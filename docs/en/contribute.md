@@ -10,6 +10,29 @@ This documentation lives in the [capivaraos-docs](https://github.com/capivaraos/
 2. Edit or create a Markdown file in `docs/en/`
 3. Open a Pull Request
 
+## Preview locally
+
+If you want to preview your documentation changes locally, you can run the local server using one of the following methods:
+
+**Option 1: Using `uv` (Recommended, fast)**
+
+```bash
+uvx --with mkdocs-material mkdocs serve
+```
+
+**Option 2: Using a virtual environment + `pip`**
+
+If you don't have `uv` installed, you can use a Python virtual environment:
+
+```bash
+python -m venv venv
+source venv/bin/activate  # Windows users: use venv\Scripts\activate
+pip install mkdocs-material
+mkdocs serve
+```
+
+Once started, open `http://127.0.0.1:8000` in your browser to preview the site.
+
 ## Testing
 
 Download an ISO, install it on a real machine or VM, and report what you find. Issues can be reported on the [forum](https://capivaraos.discourse.group/) or by opening a GitHub issue.
