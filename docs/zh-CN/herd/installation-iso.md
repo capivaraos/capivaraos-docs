@@ -62,6 +62,20 @@ Anaconda 将以**文本模式**启动并显示一个带编号的菜单。标记�
 
 回到主菜单，当所有项都显示为 `[x]` 时，输入 `b`（_begin_）开始安装。安装完成后，**移除介质**并重启。
 
+<a id="uefi-grubby"></a>
+
+!!! warning "UEFI 上的 Herd 2.0.0：对 `grubby` 问题回答 `yes`"
+    在以 **UEFI** 启动的计算机上，Herd 2.0.0 安装程序会在安装软件时停下并询问（文字可能以英文显示）：
+
+    ```text
+    The following error occurred during the installation:
+    No match for argument: grubby
+    Would you like to ignore this and continue with installation?
+    Please respond 'yes' or 'no':
+    ```
+
+    输入 `yes` 并按回车。安装随后完成；安装后的系统可以启动（包括开启 Secure Boot 时），并能接收内核更新。在 Legacy BIOS 上安装不会出现此提问。
+
 ## 5. 首次启动
 
 在 GRUB 菜单中，你将看到 **Herd** 条目。系统以文本模式启动，并在控制台显示登录提示。

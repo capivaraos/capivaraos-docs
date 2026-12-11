@@ -78,6 +78,23 @@ This step matters — it is the account you'll use day to day and in
 Back on the main menu, with all items `[x]`, type `b` (_begin_) to install. When
 it finishes, **remove the media** and reboot.
 
+<a id="uefi-grubby"></a>
+
+!!! warning "Herd 2.0.0 on UEFI: answer `yes` to the `grubby` question"
+    On a computer that boots in **UEFI** mode, the Herd 2.0.0 installer stops
+    while installing the software and asks:
+
+    ```text
+    The following error occurred during the installation:
+    No match for argument: grubby
+    Would you like to ignore this and continue with installation?
+    Please respond 'yes' or 'no':
+    ```
+
+    Type `yes` and press Enter. The installation then finishes; the installed
+    system boots, including with Secure Boot on, and receives kernel updates.
+    Installs on legacy BIOS do not ask this question.
+
 ## 5. First boot
 
 In the GRUB menu you'll see the **Herd** entry. The system boots to
