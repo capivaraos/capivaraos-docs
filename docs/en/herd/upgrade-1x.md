@@ -132,6 +132,9 @@ The first command moves the branding and hardening packages to 2.0. The second
 adds the two packages that are new in 2.0: the automatic security update
 policy and `herd-upgrade`. The third turns on the automatic updates.
 
+Then reboot, so that the audit rules of `capivaraos-herd-hardening` take
+effect: `sudo systemctl reboot`.
+
 ## Check the result
 
 ```bash
@@ -140,7 +143,7 @@ sudo rpm -qa 'capivaraos-herd*' --qf '%{NAME}-%{VERSION}  %{RSAHEADER:pgpsig}\n'
 systemctl is-active dnf5-automatic.timer
 ```
 
-- `VERSION="2.0.0 (Community)"` and `VERSION_ID=45`;
+- `VERSION="2.0.1 (Community)"` and `VERSION_ID=45`;
 - five `capivaraos-herd-*` packages, all at 2.0.0, each with `Key ID be5b82adc8a285c0`;
 - the timer is `active`.
 

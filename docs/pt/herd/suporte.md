@@ -57,7 +57,9 @@ documentação, testes e divulgação são todos bem-vindos — veja a página
     **Acesso limitado** para passar ao acesso administrativo.
 
 ??? question "Tem versão para ARM (aarch64)?"
-    Não. O Herd 2.0 é distribuído só para x86_64.
+    Sim, a partir do Herd 2.0.1: ISO instaladora e qcow2 para ARM de 64 bits com
+    firmware UEFI. Foram testadas pela QA em máquinas virtuais QEMU, não em
+    hardware ARM físico. Veja [Download e verificação](download.md).
 
 ??? question "Posso usar em produção comercial?"
     Sim. O software é livre (GPLv3) e pode ser usado para qualquer finalidade,

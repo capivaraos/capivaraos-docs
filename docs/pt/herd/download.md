@@ -2,26 +2,32 @@
 
 ## Escolha a imagem
 
-O Herd Community 2.0.0 é distribuído em duas imagens para **x86_64**:
+O Herd Community 2.0.1 é distribuído em duas imagens para cada arquitetura,
+**x86_64** e **aarch64** (ARM de 64 bits):
 
 | Imagem | Arquivo | Quando usar |
 |---|---|---|
-| **ISO instaladora** | `CapivaraOS-HERD-2.0.0-x86_64.installer.iso` | Instalar em servidor físico ou VM a partir do zero |
-| **Disco qcow2** | `CapivaraOS-HERD-2.0.0-x86_64.qcow2` | Subir rápido em nuvem/virtualização com `cloud-init` |
+| **ISO instaladora** | `CapivaraOS-HERD-2.0.1-x86_64.installer.iso`<br>`CapivaraOS-HERD-2.0.1-aarch64.installer.iso` | x86_64: instalar em servidor físico ou VM a partir do zero; aarch64: instalar em VM a partir do zero |
+| **Disco qcow2** | `CapivaraOS-HERD-2.0.1-x86_64.qcow2`<br>`CapivaraOS-HERD-2.0.1-aarch64.qcow2` | Subir rápido em nuvem/virtualização com `cloud-init` |
+
+As imagens aarch64 foram testadas pela QA em máquinas virtuais QEMU, não em
+hardware ARM físico.
 
 Baixe em:
 
 - **Site:** [capivaraos.org — Download](https://capivaraos.org/pt/download.html)
-- **SourceForge:** [pasta CapivaraOS-HERD/2.0.0](https://sourceforge.net/projects/capivaraos/files/CapivaraOS-HERD/2.0.0/)
+- **SourceForge:** [pasta CapivaraOS-HERD/2.0.1](https://sourceforge.net/projects/capivaraos/files/CapivaraOS-HERD/2.0.1/)
 
-A mesma pasta tem o `SHA256SUMS`, com os checksums das duas imagens, e o
+A mesma pasta tem o `SHA256SUMS`, com os checksums das quatro imagens, e o
 `SHA256SUMS.asc`, a assinatura dele. Baixe os dois junto com a imagem.
 
 ## 1. O arquivo chegou inteiro? (checksum)
 
 ```
-0fac4847ccb6950803aa6c18a9d8daaacbea1f2b0ce728ed532945b825bbe375  CapivaraOS-HERD-2.0.0-x86_64.qcow2
-c0934b5fe32999d422c4f14002b94f1c08d54456d83c441b9b6ad1597ff97ac9  CapivaraOS-HERD-2.0.0-x86_64.installer.iso
+367357ac0e34efddc8488326a380de6918b0e5f765e57e34ad02dcbab5f329a8  CapivaraOS-HERD-2.0.1-aarch64.installer.iso
+48623ed9d7f1dd56f982a357de57f734fb8eb8148e59e4947bedb08f546adbbe  CapivaraOS-HERD-2.0.1-aarch64.qcow2
+8713b9433e562b6e9b85b906b96319d2714451fc02ee355c3c84072dbf2f26cb  CapivaraOS-HERD-2.0.1-x86_64.installer.iso
+6b928ac78a4621f2e86ebe06c35e7976f6e0b8a3b6696d3f1ecddc496869a784  CapivaraOS-HERD-2.0.1-x86_64.qcow2
 ```
 
 === "Linux / macOS"
@@ -35,7 +41,7 @@ c0934b5fe32999d422c4f14002b94f1c08d54456d83c441b9b6ad1597ff97ac9  CapivaraOS-HER
 === "Windows (PowerShell)"
 
     ```powershell
-    Get-FileHash .\CapivaraOS-HERD-2.0.0-x86_64.installer.iso -Algorithm SHA256
+    Get-FileHash .\CapivaraOS-HERD-2.0.1-x86_64.installer.iso -Algorithm SHA256
     # compare a saída com o valor acima
     ```
 

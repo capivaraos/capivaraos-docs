@@ -5,9 +5,10 @@ system (no graphical desktop), based on **Fedora 45**, meant to run on physical
 servers, virtual machines and the cloud — with a Brazilian identity, sane
 security by default, and **Cockpit** as the browser-based administration console.
 
-!!! info "Community Edition 2.0.0"
+!!! info "Community Edition 2.0.1"
     This documentation covers **Herd Community**, the **free and open-source**
-    edition. Architecture **x86_64**.
+    edition. Architectures **x86_64** and **aarch64** (64-bit ARM; tested in
+    virtual machines).
 
 ## The idea: herd = fleet
 

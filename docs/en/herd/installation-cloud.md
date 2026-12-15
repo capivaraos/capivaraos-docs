@@ -63,7 +63,7 @@ genisoimage -output seed.iso -volid cidata -joliet -rock user-data meta-data
 ### 3. Launch the VM
 
 ```bash
-cp CapivaraOS-HERD-2.0.0-x86_64.qcow2 herd-01.qcow2
+cp CapivaraOS-HERD-2.0.1-x86_64.qcow2 herd-01.qcow2
 
 virt-install --name herd-01 --memory 2048 --vcpus 2 \
   --disk path=herd-01.qcow2,format=qcow2,bus=virtio \
@@ -71,6 +71,10 @@ virt-install --name herd-01 --memory 2048 --vcpus 2 \
   --os-variant fedora-unknown --import \
   --network network=default,model=virtio --graphics none
 ```
+
+!!! note "aarch64"
+    For an aarch64 VM, use `CapivaraOS-HERD-2.0.1-aarch64.qcow2`. The VM must
+    boot with UEFI firmware.
 
 Find the IP (`virsh domifaddr herd-01`) and connect: `ssh admin@<ip>`.
 

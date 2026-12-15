@@ -4,6 +4,9 @@ This guide covers installing Herd Community on a **physical** server or a **VM**
 using the installer ISO. The installer is **Anaconda in text mode** — ideal for
 _headless_ servers, with no dependency on a graphical interface.
 
+aarch64: tested by QA in QEMU virtual machines only, not on physical ARM
+hardware; the machine must boot with UEFI.
+
 !!! info "Offline installation"
     The ISO is **self-contained**: packages are embedded, so the installation
     **does not need internet access**.
@@ -17,7 +20,7 @@ or the VM's "CD/DVD").
 
     ```bash
     lsblk   # find the USB device (e.g. /dev/sdX)
-    sudo dd if=CapivaraOS-HERD-2.0.0-x86_64.installer.iso of=/dev/sdX bs=4M status=progress oflag=sync
+    sudo dd if=CapivaraOS-HERD-2.0.1-x86_64.installer.iso of=/dev/sdX bs=4M status=progress oflag=sync
     ```
 
     !!! warning "Confirm the device"
@@ -77,23 +80,6 @@ This step matters — it is the account you'll use day to day and in
 
 Back on the main menu, with all items `[x]`, type `b` (_begin_) to install. When
 it finishes, **remove the media** and reboot.
-
-<a id="uefi-grubby"></a>
-
-!!! warning "Herd 2.0.0 on UEFI: answer `yes` to the `grubby` question"
-    On a computer that boots in **UEFI** mode, the Herd 2.0.0 installer stops
-    while installing the software and asks:
-
-    ```text
-    The following error occurred during the installation:
-    No match for argument: grubby
-    Would you like to ignore this and continue with installation?
-    Please respond 'yes' or 'no':
-    ```
-
-    Type `yes` and press Enter. The installation then finishes; the installed
-    system boots, including with Secure Boot on, and receives kernel updates.
-    Installs on legacy BIOS do not ask this question.
 
 ## 5. First boot
 
