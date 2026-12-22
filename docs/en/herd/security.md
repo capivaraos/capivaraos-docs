@@ -78,6 +78,11 @@ sudo herd-compliance-scan ospp
     ```
     (or open the file via Cockpit's **Terminal**/**Files**.)
 
+!!! note "On aarch64"
+    The scan lists the audit rules for `chmod`, `chown`, `lchown` and `stime`
+    as *not applicable*. aarch64 does not have those system calls; Herd audits
+    the calls that replace them (`fchmodat`, `fchownat`, `clock_settime`).
+
 !!! info "Why `standard` is the default"
     The `standard` profile is a balanced baseline: it closes what matters (SSH,
     firewall, SELinux, password, umask) without breaking ordinary services. That

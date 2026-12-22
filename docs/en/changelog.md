@@ -239,6 +239,16 @@ Updates to the app that reach installed Marsh, Pup and Snout systems through the
 
 ## Herd by CapivaraOS
 
+### 2.0.1
+*December 2026*
+
+Herd 2.0.1 is based on **Fedora 45**, for x86_64 and aarch64.
+
+- **Security fix:** the syscall audit rules of `capivaraos-herd-hardening` take effect (2.0.0-3). Herd 2.0.0 servers receive it with the daily security updates; reboot after the update. See the [release notes](https://github.com/capivaraos/capivaraos-herd/releases/tag/herd-2.0.1).
+- **aarch64 images**: installer ISO and qcow2 for 64-bit ARM with UEFI firmware, tested by QA in QEMU virtual machines. See [Download and verify](herd/download.md).
+- The UEFI installer no longer stops on a `grubby` question.
+- `herd-upgrade`: detects an LVM root as a normal user; the Snapper snapshot code is removed; advises the optional LVM snapshot after the download.
+
 ### 2.0.0
 *November 2026*
 

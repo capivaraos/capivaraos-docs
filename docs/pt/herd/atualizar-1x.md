@@ -134,6 +134,9 @@ a 2.0. O segundo adiciona os dois pacotes novos da 2.0: a política de
 atualização automática de segurança e o `herd-upgrade`. O terceiro liga as
 atualizações automáticas.
 
+Depois reinicie, para as regras de auditoria do `capivaraos-herd-hardening`
+passarem a valer: `sudo systemctl reboot`.
+
 ## Confira o resultado
 
 ```bash
@@ -142,7 +145,7 @@ sudo rpm -qa 'capivaraos-herd*' --qf '%{NAME}-%{VERSION}  %{RSAHEADER:pgpsig}\n'
 systemctl is-active dnf5-automatic.timer
 ```
 
-- `VERSION="2.0.0 (Community)"` e `VERSION_ID=45`;
+- `VERSION="2.0.1 (Community)"` e `VERSION_ID=45`;
 - cinco pacotes `capivaraos-herd-*`, todos na 2.0.0, cada um com `Key ID be5b82adc8a285c0`;
 - o timer está `active`.
 

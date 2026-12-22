@@ -6,9 +6,10 @@ em servidores físicos, máquinas virtuais e na nuvem — com identidade brasile
 segurança sã por padrão e o **Cockpit** como console de administração no
 navegador.
 
-!!! info "Edição Community 2.0.0"
+!!! info "Edição Community 2.0.1"
     Esta documentação cobre o **Herd Community**, a edição **gratuita e de código
-    aberto**. Arquitetura **x86_64**.
+    aberto**. Arquiteturas **x86_64** e **aarch64** (ARM de 64 bits; testado em
+    máquinas virtuais).
 
 ## A ideia: manada = frota
 

@@ -4,6 +4,9 @@ Este guia cobre a instalação do Herd Community em um servidor **físico** ou e
 uma **VM**, usando a ISO instaladora. O instalador é o **Anaconda em modo texto**
 — ideal para servidores _headless_, sem depender de interface gráfica.
 
+aarch64: testado pela QA só em máquinas virtuais QEMU, não em hardware ARM
+físico; a máquina tem de dar boot com UEFI.
+
 !!! info "Instalação offline"
     A ISO é **autossuficiente**: os pacotes vêm embutidos, então a instalação
     **não precisa de internet**.
@@ -17,7 +20,7 @@ ou "CD/DVD" da VM).
 
     ```bash
     lsblk   # descubra o dispositivo do pendrive (ex.: /dev/sdX)
-    sudo dd if=CapivaraOS-HERD-2.0.0-x86_64.installer.iso of=/dev/sdX bs=4M status=progress oflag=sync
+    sudo dd if=CapivaraOS-HERD-2.0.1-x86_64.installer.iso of=/dev/sdX bs=4M status=progress oflag=sync
     ```
 
     !!! warning "Confirme o dispositivo"
@@ -78,24 +81,6 @@ Este passo é importante — é a conta que você vai usar no dia a dia e no
 
 De volta ao menu principal, com todos os itens em `[x]`, digite `b` (_begin_)
 para instalar. Ao terminar, **remova a mídia** e reinicie.
-
-<a id="uefi-grubby"></a>
-
-!!! warning "Herd 2.0.0 em UEFI: responda `yes` à pergunta sobre o `grubby`"
-    Num computador que dá boot por **UEFI**, o instalador do Herd 2.0.0 para
-    durante a instalação dos programas e pergunta (o texto pode aparecer em
-    inglês):
-
-    ```text
-    The following error occurred during the installation:
-    No match for argument: grubby
-    Would you like to ignore this and continue with installation?
-    Please respond 'yes' or 'no':
-    ```
-
-    Digite `yes` e tecle Enter. A instalação então termina; o sistema instalado
-    dá boot, também com o Secure Boot ligado, e recebe atualizações do kernel.
-    Instalações em BIOS legado não fazem essa pergunta.
 
 ## 5. Primeiro boot
 

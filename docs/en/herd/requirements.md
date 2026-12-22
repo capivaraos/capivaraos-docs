@@ -1,17 +1,17 @@
 # Requirements
 
-Herd Community 2.0.0 ships for **x86_64** (64-bit).
+Herd Community 2.0.1 ships for **x86_64** and **aarch64** (64-bit ARM).
 
 ## Minimum and recommended hardware
 
 | Component | Minimum | Recommended |
 |---|---|---|
-| **Architecture** | x86_64 (64-bit) | x86_64 |
+| **Architecture** | x86_64 or aarch64 (64-bit) | — |
 | **CPU** | 1 core | 2+ cores |
 | **RAM** | 1 GB | 2 GB or more |
 | **Disk** | 10 GB | 20 GB or more |
 | **Network** | 1 Ethernet interface | — |
-| **Firmware** | Legacy BIOS **or** 64-bit UEFI | UEFI |
+| **Firmware** | x86_64: legacy BIOS **or** 64-bit UEFI; aarch64: UEFI | UEFI |
 
 !!! note "Real server vs. testing"
     The minimums above are enough to boot and administer the system. For
@@ -20,13 +20,14 @@ Herd Community 2.0.0 ships for **x86_64** (64-bit).
 
 ## Firmware and boot
 
-- The installer ISO works on both **UEFI** and **legacy BIOS**. On UEFI, the
-  Herd 2.0.0 installer asks one question that must be answered `yes`: see
-  [Install via ISO](installation-iso.md#uefi-grubby).
-- **32-bit UEFI** firmware is not supported; Herd needs 64-bit UEFI or legacy
-  BIOS.
-- On UEFI with **Secure Boot**, Herd uses Fedora's signed `shim` — boot works
-  without disabling Secure Boot on most hardware.
+- On x86_64, the installer ISO works on both **UEFI** and **legacy BIOS**.
+- On aarch64, Herd needs **UEFI** firmware.
+- **32-bit UEFI** firmware is not supported; on x86_64, Herd needs 64-bit UEFI
+  or legacy BIOS.
+- On UEFI with **Secure Boot**, Herd uses Fedora's signed `shim`; QA tested
+  boots with Secure Boot on in QEMU virtual machines (x86_64 and aarch64).
+- aarch64 was tested by QA only in QEMU virtual machines, not on physical ARM
+  hardware.
 
 ## Virtualization and cloud
 
