@@ -244,7 +244,7 @@ Atualizações do app que chegam ao Marsh, Pup e Snout já instalados pelas atua
 
 O Herd 2.0.1 é baseado no **Fedora 45**, para x86_64 e aarch64.
 
-- **Correção de segurança:** as regras de auditoria de chamadas de sistema do `capivaraos-herd-hardening` passam a valer (2.0.0-3). Os servidores Herd 2.0.0 a recebem com as atualizações diárias de segurança; reinicie depois da atualização. Veja as [notas da versão](https://github.com/capivaraos/capivaraos-herd/releases/tag/herd-2.0.1).
+- **Correção de segurança:** as regras de auditoria de chamadas de sistema do `capivaraos-herd-hardening` passam a valer (2.0.0-3). Os servidores Herd 2.0.0 a recebem com as atualizações diárias de segurança; reinicie depois da atualização. Veja as [notas da versão](https://github.com/capivaraos/capivaraos-herd/releases/tag/herd-2.0.1) e o [aviso de segurança](https://github.com/capivaraos/capivaraos-herd/security/advisories/GHSA-x5j9-rj3q-757h).
 - **Imagens aarch64**: ISO instaladora e qcow2 para ARM de 64 bits com firmware UEFI, testadas pela QA em máquinas virtuais QEMU. Veja [Download e verificação](herd/download.md).
 - O instalador UEFI não para mais numa pergunta sobre o `grubby`.
 - `herd-upgrade`: detecta uma raiz em LVM como usuário comum; o código de snapshot do Snapper foi removido; recomenda o snapshot LVM opcional depois do download.
