@@ -1,26 +1,28 @@
 # 系统要求
 
-Herd Community 2.0.0 面向 **x86_64**（64 位）架构发布。
+Herd Community 2.0.1 面向 **x86_64** 和 **aarch64**（64 位 ARM）架构发布。
 
 ## 最低和推荐硬件
 
 | 组件 | 最低配置 | 推荐配置 |
 |---|---|---|
-| **架构** | x86_64（64 位） | x86_64 |
+| **架构** | x86_64 或 aarch64（64 位） | — |
 | **CPU** | 1 核 | 2 核或以上 |
 | **内存** | 1 GB | 2 GB 或以上 |
 | **磁盘** | 10 GB | 20 GB 或以上 |
 | **网络** | 1 个以太网接口 | — |
-| **固件** | Legacy BIOS **或** 64 位 UEFI | UEFI |
+| **固件** | x86_64：Legacy BIOS **或** 64 位 UEFI；aarch64：UEFI | UEFI |
 
 !!! note "真实服务器与测试环境"
     上述最低配置足以启动并管理系统。对于生产工作负载（数据库、容器等），请根据你的应用程序规模来规划 CPU/内存/磁盘的容量。
 
 ## 固件与启动
 
-- 安装版 ISO 同时支持 **UEFI** 和**Legacy BIOS**。在 UEFI 上，Herd 2.0.0 安装程序会提出一个需要回答 `yes` 的问题：见[通过 ISO 安装](installation-iso.md#uefi-grubby)。
-- 不支持 **32 位 UEFI** 固件；Herd 需要 64 位 UEFI 或 Legacy BIOS。
-- 在启用了 **Secure Boot（安全启动）**的 UEFI 系统上，Herd 使用 Fedora 签名的 `shim` —— 在大多数硬件上无需禁用 Secure Boot 即可启动。
+- 在 x86_64 上，安装版 ISO 同时支持 **UEFI** 和**Legacy BIOS**。
+- 在 aarch64 上，Herd 需要 **UEFI** 固件。
+- 不支持 **32 位 UEFI** 固件；在 x86_64 上，Herd 需要 64 位 UEFI 或 Legacy BIOS。
+- 在启用了 **Secure Boot（安全启动）**的 UEFI 系统上，Herd 使用 Fedora 签名的 `shim`；QA 已在 QEMU 虚拟机（x86_64 和 aarch64）中测试开启 Secure Boot 的启动。
+- aarch64 仅由 QA 在 QEMU 虚拟机中测试，未在物理 ARM 硬件上测试。
 
 ## 虚拟化与云
 

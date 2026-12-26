@@ -13,7 +13,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `CapivaraOS-<Edition>-2.0.0-x86_64.iso` | 镜像文件本体 |
+| `CapivaraOS-<Edition>-2.0.1-x86_64.iso` | 镜像文件本体 |
 | `...iso.sha256` | 公布的校验和 |
 | `...iso.sha256.asc` | 校验和文件的 GPG 签名 |
 | `...iso.torrent` | BitTorrent 下载文件（边下载边自我校验） |
@@ -28,8 +28,8 @@
 === "Linux / macOS"
 
     ```bash
-    sha256sum -c CapivaraOS-Snout-2.0.0-x86_64.iso.sha256
-    # 应该会输出：CapivaraOS-Snout-2.0.0-x86_64.iso: OK
+    sha256sum -c CapivaraOS-Snout-2.0.1-x86_64.iso.sha256
+    # 应该会输出：CapivaraOS-Snout-2.0.1-x86_64.iso: OK
     ```
 
     （如果你没有 `sha256sum` 命令，在 macOS 上可以使用 `shasum -a 256 -c`。）
@@ -37,16 +37,16 @@
 === "Windows (PowerShell)"
 
     ```powershell
-    Get-FileHash .\CapivaraOS-Snout-2.0.0-x86_64.iso -Algorithm SHA256
+    Get-FileHash .\CapivaraOS-Snout-2.0.1-x86_64.iso -Algorithm SHA256
     # 将输出结果与下表中所选版本的值进行比对
     ```
 
-公布的 **2.0.0** 校验和如下：
+公布的 **2.0.1** 校验和如下：
 
 ```
-Marsh   79666af3bee34b6ad9477c3e4f49aee5e0d621931b80163bb88e30dc2b03dd22
-Pup     13acef6ce12cb0120f5cdb8890ef2d3a5f7607e324516611afe4cfb4a481209f
-Snout   8e25df502c4a22b6ac898fde9347aa03c47a28220a2bcdd83dc1981e5e212bd1
+Marsh   7412391d778b5991dce8129565669603d89589ef1a433f96b571e748ae1d8a6a
+Pup     30ecdaa7f68d34d5b4773ae9b57a3eebe08a086c292ed315b8d3a62d67671120
+Snout   65d64573fcf9753e523a1a84596211a938c5996be26bd421b8b1674d016ac983
 ```
 
 !!! warning "如果校验和不匹配"
@@ -80,8 +80,8 @@ gpg --show-keys --with-fingerprint RPM-GPG-KEY-capivaraos
 **c) 验证校验和文件的签名**（确保两个文件在同一个文件夹中）：
 
 ```bash
-gpg --verify CapivaraOS-Snout-2.0.0-x86_64.iso.sha256.asc \
-             CapivaraOS-Snout-2.0.0-x86_64.iso.sha256
+gpg --verify CapivaraOS-Snout-2.0.1-x86_64.iso.sha256.asc \
+             CapivaraOS-Snout-2.0.1-x86_64.iso.sha256
 # 预期输出：Good signature from "CapivaraOS (repo signing key) ..."
 ```
 

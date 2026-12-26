@@ -12,14 +12,14 @@
 
 ## 3. 写入 USB 驱动器
 
-你需要一个至少 4 GB 的 USB 驱动器。我们推荐使用 **Fedora Media Writer** 或 **balenaEtcher** —— 它们能将镜像直接写入驱动器，开箱即用：
+你需要一个至少 8 GB 的 USB 驱动器。我们推荐使用 **Fedora Media Writer** 或 **balenaEtcher** —— 它们能将镜像直接写入驱动器，开箱即用：
 
 - **Fedora Media Writer**（Windows、macOS、Linux）—— Fedora 官方工具，最佳选择
 - **balenaEtcher**（Windows、macOS、Linux）—— 简单，只需点击三次
 - **dd**（Linux/macOS，通过终端）：
 
 ```bash
-sudo dd if=capivaraos-marsh-2.0.0.iso of=/dev/sdX bs=4M status=progress
+sudo dd if=CapivaraOS-Marsh-2.0.1-x86_64.iso of=/dev/sdX bs=4M status=progress
 ```
 
 !!! warning "使用 dd 时请小心"

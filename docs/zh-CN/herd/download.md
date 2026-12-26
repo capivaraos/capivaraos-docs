@@ -2,25 +2,29 @@
 
 ## 选择镜像
 
-Herd Community 2.0.0 提供两种 **x86_64** 架构的镜像：
+Herd Community 2.0.1 为 **x86_64** 和 **aarch64**（64 位 ARM）两种架构分别提供两个镜像：
 
 | 镜像 | 文件 | 适用场景 |
 |---|---|---|
-| **安装版 ISO** | `CapivaraOS-HERD-2.0.0-x86_64.installer.iso` | 在物理服务器或虚拟机上全新安装 |
-| **qcow2 磁盘镜像** | `CapivaraOS-HERD-2.0.0-x86_64.qcow2` | 配合 `cloud-init`，在云环境/虚拟化平台上快速启动 |
+| **安装版 ISO** | `CapivaraOS-HERD-2.0.1-x86_64.installer.iso`<br>`CapivaraOS-HERD-2.0.1-aarch64.installer.iso` | x86_64：在物理服务器或虚拟机上全新安装；aarch64：在虚拟机上全新安装 |
+| **qcow2 磁盘镜像** | `CapivaraOS-HERD-2.0.1-x86_64.qcow2`<br>`CapivaraOS-HERD-2.0.1-aarch64.qcow2` | 配合 `cloud-init`，在云环境/虚拟化平台上快速启动 |
+
+aarch64 镜像由 QA 在 QEMU 虚拟机中测试，未在物理 ARM 硬件上测试。
 
 下载地址：
 
 - **官方网站：** [capivaraos.org — 下载页面](https://capivaraos.org/en/download.html)
-- **SourceForge：** [CapivaraOS-HERD/2.0.0 文件夹](https://sourceforge.net/projects/capivaraos/files/CapivaraOS-HERD/2.0.0/)
+- **SourceForge：** [CapivaraOS-HERD/2.0.1 文件夹](https://sourceforge.net/projects/capivaraos/files/CapivaraOS-HERD/2.0.1/)
 
-同一个文件夹下包含 `SHA256SUMS`（两个镜像的校验和）以及 `SHA256SUMS.asc`（其签名）。请将这两个文件与镜像一起下载。
+同一个文件夹下包含 `SHA256SUMS`（四个镜像的校验和）以及 `SHA256SUMS.asc`（其签名）。请将这两个文件与镜像一起下载。
 
 ## 1. 文件是否完整无损？（校验和）
 
 ```
-0fac4847ccb6950803aa6c18a9d8daaacbea1f2b0ce728ed532945b825bbe375  CapivaraOS-HERD-2.0.0-x86_64.qcow2
-c0934b5fe32999d422c4f14002b94f1c08d54456d83c441b9b6ad1597ff97ac9  CapivaraOS-HERD-2.0.0-x86_64.installer.iso
+367357ac0e34efddc8488326a380de6918b0e5f765e57e34ad02dcbab5f329a8  CapivaraOS-HERD-2.0.1-aarch64.installer.iso
+48623ed9d7f1dd56f982a357de57f734fb8eb8148e59e4947bedb08f546adbbe  CapivaraOS-HERD-2.0.1-aarch64.qcow2
+8713b9433e562b6e9b85b906b96319d2714451fc02ee355c3c84072dbf2f26cb  CapivaraOS-HERD-2.0.1-x86_64.installer.iso
+6b928ac78a4621f2e86ebe06c35e7976f6e0b8a3b6696d3f1ecddc496869a784  CapivaraOS-HERD-2.0.1-x86_64.qcow2
 ```
 
 === "Linux / macOS"
@@ -34,7 +38,7 @@ c0934b5fe32999d422c4f14002b94f1c08d54456d83c441b9b6ad1597ff97ac9  CapivaraOS-HER
 === "Windows (PowerShell)"
 
     ```powershell
-    Get-FileHash .\CapivaraOS-HERD-2.0.0-x86_64.installer.iso -Algorithm SHA256
+    Get-FileHash .\CapivaraOS-HERD-2.0.1-x86_64.installer.iso -Algorithm SHA256
     # 将输出结果与上面的值进行对比
     ```
 

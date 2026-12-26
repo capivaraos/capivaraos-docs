@@ -44,7 +44,7 @@ CapivaraOS 是一个开放的巴西项目。Bug 报告、文档改进、测试�
     不接受。请使用管理员用户（`wheel` 组），然后点击**受限访问 (Limited access)** 切换到管理员访问模式。
 
 ??? question "有 ARM (aarch64) 版本吗？"
-    没有。Herd 2.0 仅面向 x86_64 发布。
+    有，从 Herd 2.0.1 起提供面向 64 位 ARM、采用 UEFI 固件的安装版 ISO 和 qcow2 镜像。它们已由 QA 在 QEMU 虚拟机中测试，未在物理 ARM 硬件上测试。参见[下载与验证](download.md)。
 
 ??? question "我可以在商业生产环境中使用它吗？"
     可以。该软件是自由的（GPLv3），可用于任何目的，包括商业用途。仅**商标**（名称/徽标）受保护 —— 请参阅仓库中的 `TRADEMARK.md`。

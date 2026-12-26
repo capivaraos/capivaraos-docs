@@ -54,14 +54,17 @@ genisoimage -output seed.iso -volid cidata -joliet -rock user-data meta-data
 ### 3. 启动虚拟机
 
 ```bash
-cp CapivaraOS-HERD-2.0.0-x86_64.qcow2 herd-01.qcow2
+cp CapivaraOS-HERD-2.0.1-x86_64.qcow2 herd-01.qcow2
 
 virt-install --name herd-01 --memory 2048 --vcpus 2 \
   --disk path=herd-01.qcow2,format=qcow2,bus=virtio \
   --disk path=seed.iso,device=cdrom \
   --os-variant fedora-unknown --import \
-  --network network=default,model=virtio --graphics none
+   --network network=default,model=virtio --graphics none
 ```
+
+!!! note "aarch64"
+    对于 aarch64 虚拟机，请使用 `CapivaraOS-HERD-2.0.1-aarch64.qcow2`。该虚拟机必须以 UEFI 固件启动。
 
 查找 IP（`virsh domifaddr herd-01`）并连接：`ssh admin@<ip>`。
 
