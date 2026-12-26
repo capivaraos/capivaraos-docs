@@ -2,6 +2,8 @@
 
 本指南介绍如何使用安装版 ISO，在**物理**服务器或**虚拟机**上安装 Herd Community。安装程序采用**文本模式的 Anaconda** —— 非常适合 _无头_ 服务器，且不依赖图形界面。
 
+aarch64 仅由 QA 在 QEMU 虚拟机中测试，未在物理 ARM 硬件上测试；该机器必须以 UEFI 固件启动。
+
 !!! info "离线安装"
     ISO 镜像**自包含**了所需软件包，因此安装过程**不需要互联网连接**。
 
@@ -13,7 +15,7 @@
 
     ```bash
     lsblk   # 找到 USB 设备（例如 /dev/sdX）
-    sudo dd if=CapivaraOS-HERD-2.0.0-x86_64.installer.iso of=/dev/sdX bs=4M status=progress oflag=sync
+    sudo dd if=CapivaraOS-HERD-2.0.1-x86_64.installer.iso of=/dev/sdX bs=4M status=progress oflag=sync
     ```
 
     !!! warning "确认设备"
@@ -61,20 +63,6 @@ Anaconda 将以**文本模式**启动并显示一个带编号的菜单。标记�
 ## 4. 开始安装
 
 回到主菜单，当所有项都显示为 `[x]` 时，输入 `b`（_begin_）开始安装。安装完成后，**移除介质**并重启。
-
-<a id="uefi-grubby"></a>
-
-!!! warning "UEFI 上的 Herd 2.0.0：对 `grubby` 问题回答 `yes`"
-    在以 **UEFI** 启动的计算机上，Herd 2.0.0 安装程序会在安装软件时停下并询问（文字可能以英文显示）：
-
-    ```text
-    The following error occurred during the installation:
-    No match for argument: grubby
-    Would you like to ignore this and continue with installation?
-    Please respond 'yes' or 'no':
-    ```
-
-    输入 `yes` 并按回车。安装随后完成；安装后的系统可以启动（包括开启 Secure Boot 时），并能接收内核更新。在 Legacy BIOS 上安装不会出现此提问。
 
 ## 5. 首次启动
 

@@ -71,6 +71,9 @@ sudo herd-compliance-scan ospp
     ```
     （或者通过 Cockpit 的 **Terminal**/**Files** 模块打开文件。）
 
+!!! note "在 aarch64 上"
+    扫描结果会将 `chmod`、`chown`、`lchown` 和 `stime` 的审计规则列为*不适用*。aarch64 没有这些系统调用；Herd 会审计替代它们的调用（`fchmodat`、`fchownat`、`clock_settime`）。
+
 !!! info "为什么 `standard` 是默认值"
     `standard` 配置档是一个平衡的基线：它关闭了重要的风险（SSH、防火墙、SELinux、密码、umask），而不会破坏普通服务。这就是它默认运行的原因。
 

@@ -8,6 +8,23 @@ CapivaraOS 各发行版开发过程中的关键里程碑。
 
 ## CapivaraOS Marsh
 
+### 2.0.1
+*2026 年 12 月*
+
+**新特性**
+
+- CapivaraOS Marsh 显示版本号 2.0.1。更新后，Marsh 2.0.0 系统会在 `/etc/os-release` 和 fastfetch 中显示 2.0.1。
+- 在 Marsh 上，壁纸现在由独立软件包 `capivaraos-wallpapers` 提供，外观与之前相同。
+- Marsh 2.0.1 自带 COS Config Center 0.12.1（参见 [COS Config Center](#cos-config-center)）。
+
+**修复**
+
+- 在 Marsh 上，Live 会话不再在空闲或休眠后锁屏。已安装的系统仍保持正常的锁屏行为。
+- 在 Marsh 上，Live 会话不再将葡萄牙语设为应用程序的回退语言。
+- 在 Marsh 上，COS Dev Center 的安装步骤在巴西葡萄牙语会话中显示为葡萄牙语，其他情况下显示为英语。
+- 在 Marsh 上，COS Dev Center 的 GPU 卡片通过 PCI 厂商 ID 识别 NVIDIA 和 AMD 显卡，其他厂商的显卡不会再被安装 AMD 软件包（capivara-central 0.3.0-3）。
+- 在 Marsh 上，GPU 卡片会校验 RPM Fusion 签名。
+
 ### 2.0.0
 *2026 年 11 月*
 
@@ -68,6 +85,19 @@ CapivaraOS 各发行版开发过程中的关键里程碑。
 
 ## CapivaraOS Pup
 
+### 2.0.1
+*2026 年 12 月*
+
+**新特性**
+
+- CapivaraOS Pup 显示版本号 2.0.1。更新后，Pup 2.0.0 系统会在 `/etc/os-release`、fastfetch 和启动菜单中显示 2.0.1。
+- 在 Pup 上，壁纸现在由独立软件包 `capivaraos-wallpapers` 提供，外观与之前相同。
+- Pup 2.0.1 自带 COS Config Center 0.12.1（参见 [COS Config Center](#cos-config-center)）。
+
+**修复**
+
+- 在 Pup 上，Live 会话不再在空闲时锁屏。
+
 ### 2.0.0
 *2026 年 11 月*
 
@@ -125,6 +155,20 @@ CapivaraOS 各发行版开发过程中的关键里程碑。
 
 ## CapivaraOS Snout
 
+### 2.0.1
+*2026 年 12 月*
+
+**新特性**
+
+- CapivaraOS Snout 显示版本号 2.0.1。更新后，Snout 2.0.0 系统会在 `/etc/os-release`、fastfetch 和启动菜单中显示 2.0.1。
+- 在 Snout 上，壁纸现在由独立软件包 `capivaraos-wallpapers` 提供，外观与之前相同。
+- Snout 2.0.1 自带 COS Config Center 0.12.1（参见 [COS Config Center](#cos-config-center)）。
+
+**修复**
+
+- 在 Snout 上，COS Dev Center 的 GPU 卡片通过 PCI 厂商 ID 识别 NVIDIA 和 AMD 显卡，其他厂商的显卡不会再被安装 AMD 软件包（capivara-central 0.2.3-2）。
+- 在 Snout 上，GPU 卡片会校验 RPM Fusion 签名。
+
 ### 2.0.0
 *2026 年 11 月*
 
@@ -181,6 +225,11 @@ CapivaraOS 各发行版开发过程中的关键里程碑。
 
 通过常规系统更新推送到已安装 Marsh、Pup 和 Snout 系统的应用更新。
 
+### 0.12.1
+*2026 年 12 月*
+
+- 在 Marsh、Pup 和 Snout 上，**编解码器与额外仓库**页面在启用 RPM Fusion 之前，会先用 RPM Fusion 的密钥校验相关软件包。如果任何一项校验失败，就不会启用 RPM Fusion，也不会安装其中的软件包。
+
 ### 0.12.0
 *2026 年 11 月*
 
@@ -189,6 +238,16 @@ CapivaraOS 各发行版开发过程中的关键里程碑。
 ---
 
 ## Herd by CapivaraOS
+
+### 2.0.1
+*2026 年 12 月*
+
+Herd 2.0.1 基于 **Fedora 45**，适用于 x86_64 和 aarch64 架构。
+
+- **安全修复：** `capivaraos-herd-hardening` 的系统调用审计规则生效（2.0.0-3）。Herd 2.0.0 服务器会通过每日安全更新收到该修复；更新后请重启。参见[版本说明](https://github.com/capivaraos/capivaraos-herd/releases/tag/herd-2.0.1)和[安全公告](https://github.com/capivaraos/capivaraos-herd/security/advisories/GHSA-x5j9-rj3q-757h)。
+- **aarch64 镜像**：面向 64 位 ARM、采用 UEFI 固件的安装版 ISO 和 qcow2 镜像，已由 QA 在 QEMU 虚拟机中测试。参见[下载与验证](herd/download.md)。
+- UEFI 安装程序不再在 `grubby` 提问处停下。
+- `herd-upgrade`：普通用户也可检测 LVM 根目录；移除了 Snapper 快照相关代码；下载后会建议可选创建的 LVM 快照。
 
 ### 2.0.0
 *2026 年 11 月*

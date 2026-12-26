@@ -105,6 +105,8 @@ sudo systemctl enable --now dnf5-automatic.timer
 
 第一条命令将品牌标识和加固软件包升级到 2.0。第二条命令添加 2.0 中新增的两个软件包：自动安全更新策略和 `herd-upgrade`。第三条命令开启自动更新。
 
+然后重启，使 `capivaraos-herd-hardening` 的审计规则生效：`sudo systemctl reboot`。
+
 ## 检查结果
 
 ```bash
@@ -113,7 +115,7 @@ sudo rpm -qa 'capivaraos-herd*' --qf '%{NAME}-%{VERSION}  %{RSAHEADER:pgpsig}\n'
 systemctl is-active dnf5-automatic.timer
 ```
 
-- `VERSION="2.0.0 (Community)"` 和 `VERSION_ID=45`；
+- `VERSION="2.0.1 (Community)"` 和 `VERSION_ID=45`；
 - 五个 `capivaraos-herd-*` 软件包，均为 2.0.0，每个都带有 `Key ID be5b82adc8a285c0`；
 - 定时器状态为 `active`。
 

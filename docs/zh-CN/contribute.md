@@ -7,7 +7,7 @@ CapivaraOS 是一个开源项目，欢迎各种形式的帮助。
 本文档托管在 [capivaraos-docs](https://github.com/capivaraos/capivaraos-docs) 仓库中。要提出修复建议或添加新页面：
 
 1. Fork 该仓库
-2. 在 `docs/en/` 目录下编辑或创建 Markdown 文件
+2. 在 `docs/zh-CN/` 目录下编辑或创建 Markdown 文件
 3. 提交 Pull Request
 
 ## 本地预览
